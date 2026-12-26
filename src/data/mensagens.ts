@@ -1,0 +1,2 @@
+export const ELOGIOS = ['Isso! Um ponto a mais na conta.', 'Certeira. Segue o ritmo.', 'Muito bem! Essa a FGV não te tira.', 'Correto. Guarde o porquê, não só a resposta.', 'Boa! Você leu até o fim.', 'Perfeito. Próxima!', 'Mandou bem. Conteúdo no lugar certo.']
+export const CONSOLOS = ['Errar aqui é barato. Leia o porquê.', 'Quase. Compare com a resposta certa.', 'Essa volta daqui a pouco. Repare no detalhe.', 'Tudo bem. Já está na sua Revisão.', 'Respire e releia o comando.', 'Bom erro: agora você sabe onde estudar.']
