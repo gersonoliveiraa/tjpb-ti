@@ -1,0 +1,519 @@
+PDTI 2024/2026 do TJPB. Seções 1 a 12 e Portaria DITEC nº 04/2026. Anexos e nomes de servidores ficaram de fora.
+
+1. INTRODUÇÃO
+De acordo com a Instrução Normativa nº 94/2022, que dispõe sobre o processo
+de contratação de soluções de Tecnologia da Informação e Comunicação no âmbito do
+Sistema de Administração dos Recursos de Tecnologia da Informação – SISP, o Plano
+Diretor de Tecnologia da Informação (PDTI) é um instrumento de diagnóstico,
+planejamento e gestão dos recursos dos processos de tecnologia da informação de um
+órgão ou entidade para um determinado período.
+No âmbito do Tribunal de Justiça da Paraíba - TJPB, o PDTI materializa o
+planejamento tático da gestão de TI para um período de três anos, conforme as
+diretrizes constantes na Resolução nº 370/2021 do Conselho Nacional de Justiça (CNJ)
+e incorpora instrumentos para o monitoramento da estratégia de TI do Poder Judiciário
+Nacional (ENTIC-JUD). Assim, não haverá elaboração específica de um plano
+estratégico de TI (PETI) durante a vigência da atual ENTIC-JUD. A elaboração do PDTI
+corresponde à necessidade da área de TI em desenvolver ações planejadas,
+coordenadas, compatíveis com os recursos disponíveis e alinhadas com a estratégia de
+gestão do TJPB e a estratégia nacional de TIC do Poder Judiciário Nacional. A
+elaboração do plano foi conduzida, coordenada e revisada pelo Comitê Gestor de TI -
+CGTI e homologado pelo Comitê de Governança de TI - CGovTI desta Corte.
+Este instrumento tático de gestão foi atualizado para comportar o ano de
+2026. Originalmente, o PDTI abarcava apenas os anos 2024 e 2025, o Comitê de
+Governança de TI, em 02 de março de 2026 aprovou a demanda da DITEC para a
+extensão do plano até o final de 2026. Assim, o PDTI passou a compor os
+exercícios de 2024, 2025 e 2026.
+2. METODOLOGIA DE ELABORAÇÃO
+A confecção deste PDTI foi baseada no Guia de Elaboração de PDTI do SISP
+versão 2.1. Também, foram analisados planos diretores de outros órgãos do Poder
+Judiciário, principalmente o PDTIC do CNJ para o biênio 2023/2024 e o PDTI anterior do
+TJPB correspondente a 2023. O documento referencial do processo de planejamento de
+tecnologia da informação do Tribunal de Contas da União (TCU) tem ênfase no
+planejamento de processos e projetos e observa as capacidades de execução através
+de ferramentas de gestão como apoio. O uso de ferramentas de apoio mostrou-se
+essencial no âmbito da DITEC.
+Além dos projetos e ações de TI para o biênio, fazem parte da composição deste
+documento as ações constantes do Plano de Trabalho em cumprimento da Resolução nº
+370/2021 do CNJ. Esse plano consiste em metas estratégicas na área de TI do Poder
+Judiciário Nacional e estabelece um rol de ações, separadas em macroprocessos e
+agrupadas em entregas (grupos) anuais. O Manual de Processo de Gerenciamento de
+Projetos e Ações de TI (PGPA), instituído como um dos processos de gestão e
+governança de TI, foi a metodologia utilizada para a confecção e gerenciamento do
+portfólio de projetos e de ações de TI.
+O quadro de pessoal de TI e a sua força de trabalho tem como base os dados
+coletados do SRH e informados no questionário de iGovTIC-JUD do CNJ com base no
+relatório anual de gestão das pessoas de TI. As competências e capacitações
+necessárias foram elencadas por cada Gerência/Coordenação da DITEC, alinhadas à
+Política de Pessoas de TI, ao Plano Gestor de Pessoas da TI e ao Catálogo de
+Competências de TI, seguindo o processo de gestão das pessoas de TI. O orçamento e
+o plano anual de contratações de TI seguiram, como metodologia aplicada, os processos
+de planejamento orçamentário e de contratações de TI direcionados de acordo com a
+recente implantação da nova Lei de Licitações e Contratos, Lei nº 14.133/2021.
+O planejamento e monitoramento do PDTI serão registrados em ação própria
+registrada no portfólio de ações de TI. Ciclos de acompanhamento da execução do
+plano serão registrados nesta ação específica com divisão base referente a cada
+exercício e subdivisões de acompanhamento trimestrais.
+3. PRINCÍPIOS E DIRETRIZES
+Princípios e diretrizes são regras gerais que norteiam os conceitos de uma
+matéria para auxílio na tomada de decisões. Constituem proposições estruturantes para
+determinado fim e representam as estratégias relevantes com as quais a área de
+Tecnologia da Informação deve se alinhar. Para fins de harmonização da estratégia, os
+princípios e diretrizes adotados neste PDTI são os mesmos elencados na Resolução
+370/2021 do CNJ (ENTIC-JUD) e na Estratégia do TJPB, Resolução 35/2020 para o
+sexênio 2021-2026 (PEI).
+● No Art. 6º da Resolução 370/2021 do CNJ diz que:
+Cada órgão deverá elaborar e manter o Plano Diretor de Tecnologia da
+Informação e Comunicação (PDTIC), o qual deverá elencar as ações que
+estarão alinhadas ao Planejamento Estratégico Institucional, ao
+Planejamento Estratégico Nacional do Poder Judiciário e à Estratégia
+Nacional de Tecnologia da Informação e Comunicação do Poder
+Judiciário.
+● No PEI 2021-2026 do TJPB, no Macrodesafio: FORTALECIMENTO DA
+ESTRATÉGIA NACIONAL DE TIC E DE PROTEÇÃO DE DADOS, temos a
+seguinte descrição: programas, projetos, ações e práticas que visem ao
+fortalecimento das estratégias digitais do Poder Judiciário e à melhoria da
+governança, da gestão e da infraestrutura tecnológica, garantindo proteção aos
+dados organizacionais com integridade, confiabilidade, confidencialidade,
+integração, disponibilidade das informações, disponibilização dos serviços digitais
+ao cidadão e dos sistemas essenciais da justiça, promovendo a satisfação dos
+usuários por meio de inovações tecnológicas, controles efetivos dos processos de
+segurança e de riscos e da gestão de privacidade e uso dos dados pessoais.
+4. ESTRUTURA ORGANIZACIONAL, FORÇA DE TRABALHO E GESTÃO DAS
+PESSOAS DE TI
+A atual estrutura organizacional da DITEC é dividida em quatro gerências e
+quatorze coordenações, conforme figura abaixo.
+Na prática, um ajuste foi necessário para adequar-se à nova realidade quanto ao
+advento do Processo Judicial Eletrônico através do sistema PJe, a coordenação de
+sistemas judiciais foi deslocada para a gerência de processo judicial eletrônico.
+Sobre a força de trabalho de TI, conforme atual relatório da força de trabalho de
+TI em 2025 temos:
+Força de Trabalho e Demanda de TI do TJPB 2025
+Informação Valor
+● Quantitativo de cargos de TI do quadro permanente do Órgão
+Conforme Lei Complementar nº 166/2021 e Lei 11.769/2020, ambas do Estado da
+Paraíba:
+● Analista Judiciário em Desenvolvimento de Sistemas: 60; 268
+● Analista Judiciário em Banco de Dados: 10;
+● Analista Judiciário em Infraestrutura de TI: 30;
+● Técnico Judiciário em Tecnologia da Informação: 168.
+a) Quantitativo de cargos necessários (mínimo recomendado) de TI do quadro
+permanente do órgão, segundo o Guia da Estratégia Nacional de Tecnologia
+da Informação e Comunicação do Poder Judiciário (ENTIC-JUD).
+160
+A aferição representa o valor arredondado de 160,11. Esse valor é obtido da
+aplicação da fórmula "0,325% + 97,5", escolhida em razão do Total de Usuários de
+Recursos de TI (TURTIC): (19.264 * 0,325%) + 97,5 = 160,11.
+Essa fórmula é escolhida com base no "Quadro Permanente de Servidores -
+Referenciais Mínimos" abaixo, em razão do total de usuários de TIC (19.264), cujo
+valor se encontra entre 10.001 e 20.000, conforme tabela apresentada na página 16.
+a) Quantitativo de efetivos, comissionados e terceirizados necessários (mínimo
+recomendado) de TI do órgão, segundo o Guia da Estratégia Nacional de
+Tecnologia da Informação e Comunicação do Poder Judiciário (ENTIC-JUD).
+A aferição representa o valor arredondado de 246,32. Esse valor é obtido da
+aplicação da fórmula "0,50% + 150", escolhida em razão do Total de Usuários de 246
+Recursos de TI (TURTIC): (19.264 * 0,50%) + 150 = 246,32.
+Essa fórmula é escolhida com base no "Quadro Permanente de Servidores -
+Referenciais Mínimos" abaixo, em razão do total de usuários de TIC (19.264), cujo
+valor se encontra entre 10.001 e 20.000, conforme tabela apresentada na página 16.
+● Quantitativo de cargos de TI ocupados por servidores de TI no quadro
+permanente do Órgão.
+● 39 cargos estão ocupados por servidores atuando exclusivamente em TI
+(DITEC);
+● 1 cargo ocupado por servidor de TI, atuando em TI em outras unidades do
+tribunal (GETEC - Corregedoria de Justiça do TJPB)
+● Quantitativo de cargos de TI vagos do quadro permanente do Órgão.
+A aferição leva em conta o seguinte:
+● 39 cargos estão ocupados por servidores atuando exclusivamente em TI
+(DITEC);
+● 1 cargo ocupado por servidor de TI, atuando em TI em outras unidades do 228
+tribunal (GETEC - Corregedoria de Justiça do TJPB)
+Assim, temos:
+● 268 - 39 - 1 = 228 cargos vagos
+● Total de usuários internos que fazem uso dos recursos de TI (TUlnt),
+segundo o Guia da ENTIC-JUD
+Dados extraídos da base do sistema RH no mês de janeiro de 2025.
+A aferição é feita com base nos seguintes dados (RH-TJPB 2025):
+● Servidores em geral: 4.120; 4.720
+● Magistrados: 254; e,
+● Estagiários: 292;
+● Voluntários: 54.
+● Total de advogados, defensores ou procuradores registrados nas bases de
+dados de cada Tribunal (TUExt), segundo o Guia da ENTIC-JUD.
+Aferido a partir da base do PJe no mês de janeiro de 2025, conforme os seguintes
+tipos de usuários (GEPJE-TJPB 2025):
+● Procuradores/Defensores: 3.754; 145.441
+● Advogados: 138.726;
+● Assistente procuradoria: 2.791; e,
+● Assistente de advogado: 170;
+a) Total de Usuários de Recursos de TI (TURTIC), segundo o Guia da ENTIC-JUD.
+A aferição é feita pela seguinte fórmula: 𝑇𝑈𝑅𝑇𝐼𝐶 = 𝑇𝑈𝐼𝑛𝑡 + (𝑇𝑈𝐸𝑥𝑡 ×0, 1). Onde, 19.264
+TUInt e TUExt são respectivamente: Total de Usuários Internos e Total de Usuários
+Externos.
+Sobre o Relatório de Análise da Força de Trabalho de TI atualizado em março de
+2025, constata-se a insuficiência de pessoas de TI para suprir a demanda existente. O
+Ato da Presidência nº 70/2019 instituiu a Política de Gestão das Pessoas da TI. Como
+desdobramento da política, foi instituído o Plano Gestor das Pessoas da TI e implantado
+o processo de gestão das pessoas de TI. O desenvolvimento contínuo das
+competências de TI bem como o plano de capacitações de TI são acompanhados
+através da ferramenta de apoio GTI Competências:
+https://app.tjpb.jus.br/gti-competencias. O Plano Anual de Capacitações de TI
+encontra-se anexo a este PDTI.
+5. REFERENCIAL ESTRATÉGICO DE TI: ENTIC-JUD E INDICADORES OKR
+Conforme determinado no § 3º do Art. 6º da Res. 370/2021 do CNJ:
+Os órgãos que possuem em seu planejamento o Plano Estratégico de
+TIC (PETIC) poderão utilizar este instrumento até um ano após o início da
+vigência desta Resolução. Decorrido o prazo, as linhas estratégicas de
+atuação deverão ser contempladas no Plano Diretor de Tecnologia da
+Informação e Comunicação, com objetivo de manter a continuidade do
+trabalho e alinhamento da estratégia.
+Nesse prisma, o alinhamento estratégico de TI é feito diretamente, através da
+supracitada Resolução, por meio da aplicação direta dos objetivos estratégicos ali
+definidos em suas três perspectivas, conforme observa-se no mapa estratégico abaixo:
+Para além da ENTIC-JUD, este PDTI também alinha-se aos macrodesafios do
+TJPB 2021-2026, estabelecidos na Resolução 35/2020, com destaque para o
+macrodesafio: FORTALECIMENTO DA ESTRATÉGIA NACIONAL DE TIC E DE
+PROTEÇÃO DE DADOS.
+Os objetivos estratégicos são mensurados pelos indicadores OKR definidos pelo
+CNJ. OKR (Objectives and Key Results) é uma metodologia de gestão focada em
+simplificar a definição e rastreamento dos objetivos e resultados chave de uma
+instituição. Esses “Objetivos e Resultados Chave” proporcionam uma direção clara e
+parâmetros mensuráveis para a conquista dos resultados ideais do negócio e a
+responsabilização dos atores com a atuação e definição simples de objetivos, tanto de
+maneira top-down e bottom-up, envolvendo a organização em um propósito alinhado e
+integrado. O CNJ, em seu Guia da ENTIC-JUD, definiu os indicadores OKR para a
+medição dos objetivos estratégicos, podendo os órgãos selecionar os indicadores e
+metas mais adequados às suas realidades. Os indicadores abaixo, definidos para este
+PDTI, serão acompanhados pelo Comitê Gestor de TI (CGTI) e Comitê de Governança
+de TI (CGovTI) com aferição anual pela Coordenação de Gestão e Governança de TI
+(COGTI).
+Objetivo: Aumentar a Satisfação dos Usuários de TI
+● Índice de Satisfação dos Usuários em relação aos serviços de TIC:
+Indicador capaz de avaliar a satisfação dos usuários internos de TI. Atua na melhoria e
+no incremento da qualidade dos atendimentos e da experiência dos serviços ofertados
+aos usuários do Poder Judiciário, seja de forma presencial ou virtual. Calculado a partir
+do total de notas segmentadas pelas opiniões coletadas nas pesquisas de satisfação
+dos atendimentos realizados.
+Meta: atingir, no mínimo, a satisfação dos usuários de TI com resultado “bom” ou “ótimo”
+em 90% da pesquisa a ser realizada em todos os anos deste PDTI.
+● Efetividade na execução das demandas de TI:
+Indicador destinado a avaliar o nível de cumprimento das demandas de TI aprovadas e
+priorizadas no portfólio anual de projetos de TI, considerando sua conclusão em conformidade
+com o cronograma de entregas previamente estabelecido.
+Meta: Para os projetos constantes no portfólio, a meta será 90%, para os anos de 2024,
+2025 e 2026.
+Objetivo: Reconhecer e desenvolver as competências dos colaboradores
+● Execução do Plano Anual de Capacitação de TIC:
+Indicador que avalia a efetividade de realização das capacitações previstas no Plano
+Anual de Capacitações de TI.
+Meta: Realizar em 2024 (90%) e em 2025 e 2026 (95%) das capacitações previstas no plano
+durante o ano e/ou envidar providências para estabelecer um cronograma de realização das
+capacitações.
+● Realizar ciclos de avaliação do desempenho por competências:
+Realizar ciclos completos do subprocesso de Gestão de Desempenho por Competências nas
+unidades da DITEC. O indicador tem por objetivo mensurar o percentual de adesão das
+unidades da DITEC às várias fases do Processo de Gestão de Pessoas de TI.
+Meta: realizar 80% das atividades do processo de gestão de pessoas de TI nos anos de
+2024, 2025 e 2026.
+Objetivo: Buscar a Inovação de Forma Colaborativa
+● Índice de iniciativas de inovação e inteligência artificial publicadas no
+repositório Nacional:
+Indicador que avalia as iniciativas publicadas (Projetos, ações e atividades de TIC do
+Poder Judiciário).
+Meta: ter, no mínimo, 1 (uma) iniciativa executada durante o ano e cadastrada no
+repositório nacional. Compreende os anos de 2024, 2025 e 2026.
+Objetivo: Aperfeiçoar a Governança e a Gestão
+● Avaliação do iGovTIC-JUD:
+Índice de Governança de Tecnologia da Informação e Comunicação desenvolvido com o
+propósito de o CNJ identificar, avaliar e acompanhar a situação da Governança, Gestão
+e Infraestrutura de TIC dos órgãos do Poder Judiciário.
+Meta: atingir o nível de excelência, ou seja, no mínimo 90 (noventa) pontos no índice.
+Compreende os anos de 2024, 2025 e 2026.
+Objetivo: Aprimorar as contratações e aquisições
+● Índice de execução do plano de contratações anual de TI (PCA-TI):
+Indicador capaz de avaliar a quantidade de contratações e aquisições de TIC
+executadas dentro do prazo, escopo e qualidade pretendidos dentro do previsto no plano
+de contratação. Calculado a partir do total de contratações de TIC executadas/ total das
+contratações planejadas no plano de contratações de TIC.
+Meta: alcançar, no mínimo, 70% das contratações constantes na última versão do plano.
+Compreende os anos de 2024, 2025 e 2026.
+Objetivo: Aprimorar Segurança da Informação e a Gestão de Dados
+● Execução dos Planos de Ação Gestão de Identidade e proteção da Infra
+Crítica:
+Indicador capaz de avaliar se os planos originados a partir da Resolução CNJ 396/2021
+estão sendo executados. Esta ação mantém os índices no iGovTIC-JUD referente a
+pergunta 23: sobre o nível da Segurança da Infraestrutura Crítica e da Governança da
+Segurança da Informação, protocolos e manuais instituídos pela Estratégia Nacional de
+Segurança Cibernética Do Poder Judiciário (ENSEC-PJ - Resolução CNJ nº 396/2021).
+Meta: concluir a ação de execução dos planos no prazo previsto. Compreende os anos
+de 2024, 2025 e 2026.
+● Fomento sobre adesão de práticas e processos de segurança da informação
+e proteção de dados
+Indicador que visa aferir se as práticas de segurança da informação e proteção de dados
+estão sendo, em algum nível, difundidas no âmbito do TJPB.
+Meta: estabelecer procedimentos e/ou eventos de propagação das boas práticas já
+normatizadas na administração pública, principalmente no Poder Judiciário Nacional.
+Compreende os anos de 2024, 2025 e 2026.
+● Revisão do Plano de Gestão de Continuidade de Negócios ou de Serviços
+Indicador que prevê ao menos 1(uma) revisão do Plano de Continuidade já elaborado.
+Meta: revisar o plano de continuidade durante o ano. Compreende os anos de 2024,
+2025 e 2026.
+Objetivo: promover serviços de infraestrutura e soluções corporativas
+● Aperfeiçoamento Infraestrutura de TI
+Manter capacidade de processamento de dados e sistemas com comprometimento
+médio inferior a 80% do poder de processamento. Envidar esforços para manter a
+capacidade de armazenamento de dados com espaço livre de, no mínimo, 20% do
+espaço total de armazenamento. Replicar Data Center em local seguro distinto do prédio
+do Data Center principal. Elaborar planos de saída e matriz de riscos dos serviços que
+estiverem na nuvem. Promover ações para que novos serviços sejam iniciados na
+nuvem.
+Meta: alcançar, no mínimo, 80% das ações supracitadas. Compreende os anos de
+2024, 2025 e 2026.
+6. PLANO DE TRABALHO ENTIC-JUD
+O plano de trabalho, conforme definido no Art. 45 da Res. 370/2021 do CNJ,
+processo administrativo nº 2021035647 (SEI nº 002072-65.2025.8.15), foi publicado na
+plataforma colaborativa do CNJ (Connect-JUS) e o seu acompanhamento é feito através
+de ação cadastrada no portfólio de ações de TI por meio do painel de projetos, ações e
+execução orçamentária de TI
+(https://app.tjpb.jus.br/painel-projetos/paginas/dashboard.jsf?painelId=1).
+Conforme o CNJ publique os ciclos anuais de monitoramento da execução deste
+plano no sistema nacional de monitoramento da conformidade de TIC (Sistema Integra),
+as evidências da execução também serão devidamente registradas neste sistema.
+7. PORTFÓLIOS DE PROJETOS E AÇÕES DE TI 2024/2026
+A gestão dos portfólios de projetos e ações de TI, bem como a gestão de
+demandas de TI segue o processo de gerenciamento de projetos e ações de TI (PGPA).
+Devido a limitação de recursos, as demandas passam inicialmente por uma aprovação e
+posteriormente por uma priorização pelo CGovTI e, para a execução das demandas,
+faz-se necessário que haja recursos disponíveis. O gerenciamento de recursos é feito
+através de “slots”, conceito este que limita a capacidade de execução simultânea de
+demandas em detrimento da quantidade de recursos.
+O acompanhamento da gestão de demandas de TI constantes nos portfólios é
+feito por meio do painel de projetos, ações e execução orçamentária de TI
+(https://app.tjpb.jus.br/painel-projetos/paginas/dashboard.jsf?painelId=1).
+Projetos constantes em portfólios anteriores, após uma análise e aprovação pelo
+CGTI e CGovTI, são migrados para o PDTI posterior, se for o caso.
+8. ACOMPANHAMENTO DA PROPOSITURA DE SOLUÇÕES
+No início da gestão 2023/2024 houve uma reunião da DITEC e a alta gestão do
+TJPB com propósito de alinhamento do trabalho e perspectivas em relação à proposta
+de algumas soluções apresentadas que visam atender necessidades mapeadas ao
+longo do tempo. Nesse cenário, as seguintes soluções foram apresentadas no PDTI
+2023 e, no decorrer do atual biênio, o acompanhamento da execução será apresentado
+no PDTI 2024/2026:
+Solução Status Report
+Executar o orçamento promovendo as Em andamento conforme monitoramento da
+contratações necessárias ao funcionamento e execução do PCATI 2024 registrado no
+evolução dos serviços da Ditec portfólio de ações de TI. Ainda há
+necessidade de recursos para a realização
+dos contratos em tempo adequado ao
+atendimento das necessidades.
+Capacitar servidores em contratação e gestão Em fevereiro de 2024 houve a realização da
+de contratos de TI e nas tecnologias capacitação conforme o que preconiza a
+empregadas na PDPJ Res. 468/2022 do CNJ. Servidores da
+DITEC e DIADM foram capacitados.
+Implementar infraestrutura com a utilização de Solução implantada com a contratação de
+recursos em nuvem serviços em nuvem e migração dos serviços
+conforme planejamento da GEINF.
+Reestruturar a Ditec: Solução em andamento e formulação de
+a) Criar a Coordenação de Inovação e proposta adequada encontram-se em
+Inteligência Artificial elaboração. No entanto, já houve o repasse
+b) Oficializar a transferência da COSIJ para da gestão de dados e informações para a
+GEPJE GEEST bem como a gestão do contrato de
+c) Reorganizar a estrutura da GESIS (SEI, plataforma de painel de BI. Os itens a, b, c e
+Sistemas Administrativos, Sistemas de ainda carecem de evoluir os estudos para
+Extrajudiciais, etc.) viabilizar a melhor proposta.
+d) Criar e transformar cargos e funções
+e) Repassar a gestão de dados e informações
+(relatórios e painéis) à GEEST
+Implementar canal de atendimento rápido ao Solução implantada através do novo
+público VIP contrato de atendimento e suporte de TI
+prestado pela empresa Lanlink.
+Estabelecer canal eletrônico de comunicação Não iniciado.
+ao plantão da Ditec e possibilitar a
+compensação financeira aos plantonistas e
+atividades exercidas fora do horário de
+expediente (madrugada e fins de semana)
+Importar soluções de TI consolidadas de Em andamento de acordo com a PDPJ e
+outros órgãos estratégia colaborativa do CNJ, além de
+parcerias através de certames licitatórios em
+conjunto com outros Tribunais, sempre que
+for conveniente e oportuno.
+Criar ambiente no Pje para funcionamento Não iniciado.
+dos plantões quando da necessidade de
+manutenção no ambiente de produção
+Realizar reuniões periódicas dos Comitês de Ainda não há uma periodicidade consolidada
+Governança de TI, do PJe, Segurança da para estas reuniões.
+Informação e PDPJ e designar um setor
+responsável pela sua gestão
+Reestruturar as instalações físicas da Ditec Concluída a reestruturação através da
+reforma do anexo administrativo do Palácio
+da Justiça.
+Retirar da Ditec as atividades que não são de Em andamento. Importante registrar que o
+sua competência (transmissão de sessões e CNJ, através da inspeção de 2024,
+eventos, agendamento de videoconferência, determinou que os serviços de emissão e
+apresentação de vídeos, slides, etc) controle de certificados digitais e
+cabeamento estruturado deverão sair da
+gestão da DITEC.
+Realizar capacitação setorial para atualização Não iniciado.
+dos dados dos portais (Ato da Presidência nº
+74/2022)
+Atualizar o ato de nivelamento de ativos de Não iniciado.
+microinformática e de certificados digitais
+Implementar plano de comunicação de TI Não iniciado.
+(interna e externa)
+Criar e Implantar gratificações de atividades Lei Estadual 13.325/2024, sancionada.
+de TI (gestão por produtividade) e alocação em Instituiu gratificação por produtividade e
+atividades/projetos/ações estratégicas desempenho aos servidores de TI do TJPB.
+9. PLANO DE CONTRATAÇÕES E EXECUÇÃO ORÇAMENTÁRIA DE TI 2024/2026
+A execução do orçamento, gestão dos contratos e monitoramento da execução
+do PCATI podem ser acompanhados no painel de gestão da DITEC
+(https://app.tjpb.jus.br/painel-projetos/paginas/dashboard.jsf?painelId=1). No módulo de
+execução orçamentária, além da própria execução, pode-se acompanhar os contratos
+de TI vigentes que possuem empenhos e respectivos pagamentos durante o exercício
+fiscal atual, monitorando inclusive o status da fiscalização contratual, se o mesmo
+encontra-se em dia ou atrasado nos seus aspectos de fiscalização, além de outros
+dados contratuais.
+A figura abaixo apresenta a dotação orçamentária inicial e atual referente às
+rubricas orçamentárias (natureza da despesa) de TI no âmbito do orçamento do TJPB
+para 2024 sendo a última atualização ocorrida no mês de julho.
+Segue a dotação orçamentária inicial e final de 2025.
+Segue a dotação orçamentária inicial em 2026. O resultado final de 2026 será
+apresentado no relatório do PDTI em janeiro de 2027.
+10.EXTENSÃO DO PLANO DE TRANSFORMAÇÃO DIGITAL PARA 2026
+O Comitê de Governança de TI - CGOVTI aprovou a extensão do Plano de
+Transformação Digital - PTD, Ato da Presidência nº 76/2024, através da inclusão neste
+plano tático. Assim, o PTD passa a vigorar também no ano de 2026 e o monitoramento
+das ações será realizado neste PDTI.
+Alinhamento Estratégico
+O PTD/TJPB encontra-se integralmente alinhado com o Planejamento Estratégico
+do Tribunal e com as diretrizes estabelecidas pela Resolução nº 35/2020, garantindo
+que:
+• As ações propostas estejam alinhadas com a visão de futuro do Tribunal: As
+iniciativas de transformação digital foram cuidadosamente selecionadas e priorizadas,
+considerando os objetivos estratégicos do TJPB e as necessidades da sociedade.
+• Os recursos sejam otimizados: A alocação de recursos para a implementação do
+plano segue os critérios estabelecidos no planejamento estratégico, garantindo a
+otimização do uso dos recursos disponíveis.
+• Os resultados sejam mensurados e avaliados: Serão estabelecidos indicadores
+de desempenho para acompanhar o avanço das ações e avaliar os resultados
+alcançados, em conformidade com as diretrizes da Resolução CNJ nº 35.
+• A gestão seja participativa e transparente: A elaboração e a implementação do
+plano envolveu a participação de diversos setores do Tribunal, garantindo a
+transparência e a legitimidade das decisões.
+Eixos de Transformação
+Para a consecução dos objetivos estabelecidos na ENTIC-JUD, instituída pela
+Resolução CNJ nº 370 de 2021, o Plano de Transformação Digital do TJPB foi
+estruturado em três eixos estratégicos:
+• Transformação Digital de Serviços: Visando modernizar e otimizar os processos
+internos e os serviços prestados ao cidadão, com foco na agilidade, eficiência e
+transparência.
+• Integração de Canais Digitais: Buscando a integração de todos os canais digitais
+do Tribunal, proporcionando uma experiência mais fluida e personalizada aos usuários,
+além de otimizar a gestão da informação.
+• Estratégia de Monitoramento e Avaliação: Com o objetivo de acompanhar de
+forma contínua a implementação das ações, medir os resultados e ajustar as estratégias
+conforme necessário, garantindo o sucesso do plano.
+Ações por Eixo:
+Transformação digital dos serviços
+Serviço/Ação Eixo Tipo Amplitude Início Fim Status
+de Transf.
+Aperfeiçoar o transformação Secundário Melhoria execução
+Sistema de Gestão digital de
+01/11/2024 19/12/2026
+de Contratos serviços
+(SGC)
+integração de Secundário Melhoria e concluído
+Aperfeiçoamento canais digitais Redesenho
+do portal. de 28/08/2025 31/03/2026
+Mudança da Serviço
+plataforma do Digital
+portal institucional
+transformação Secundário Redesenho concluído
+digital de de 02/02/2025 05/03/2026
+Implementar o serviços Serviço
+CAJU Digital
+Sistemas de transformação Primário Redesenho concluído
+17/04/2025 15/02/2026
+Cálculos Judiciais
+- Laura digital de de
+serviços Serviço
+Digital
+SIGED - Sistema transformação Secundário Melhoria concluído
+de Gestão digital de 01/07/2025 08/04/2026
+Documental serviços
+interoperabilid Secundário Melhoria e execução
+ade de Redesenho
+sistemas de 01/03/2024 30/06/2028
+Implantação do Serviço
+GRP Thema Digital
+transformação Secundário Melhoria concluído
+GEAD - Gestão digital de 01/01/2024 30/01/2026
+Acadêmica ESMA serviços
+transformação Primário Redesenho concluído
+digital de de 07/07/2025 02/02/2026
+serviços Serviço
+Juris-PB Digital
+transformação Primário Redesenho execução
+Peça Você digital de de 01/06/2026 31/08/2026
+-Alimentos serviços Serviço
+Digital
+Painel de transformação Primário Redesenho execução
+Julgamento digital de de
+13/07/2026 19/12/2026
+serviços Serviço
+(Plenário Virtual) Digital
+Automatizar o integração de Primário Melhoria 17/08/2026 execução
+pedido de certidão canais digitais 19/12/2026
+cível e criminal
+11. FATORES CRÍTICOS PARA IMPLANTAÇÃO E EXECUÇÃO DO PDTI
+Os fatores críticos de sucesso são aqueles que podem definir o sucesso ou
+fracasso da execução do PDTI, sendo assim, tais fatores são:
+● Aprovação do PDTI pelo CGovTI;
+● Apoio da alta gestão do TJPB na execução;
+● Monitoramento da execução pelo CGTI;
+● Mobilização dos demais setores administrativos do Tribunal;
+● Consolidação e implantação dos processos de gestão e governança de TI
+instituídos;
+● Comprometimento dos responsáveis pela execução dos projetos e ações;
+● Capacitação contínua da equipe técnica de TI e dos usuários de serviços de TI;
+● Disponibilidade de recursos humanos, orçamentários e financeiros;
+● Monitoramento contínuo das metas estratégicas e táticas;
+● Revisão periódica e realizar as alterações necessárias;
+● Cumprimento do Plano de Trabalho TJPB, ENTIC-JUD Res. 370/2021 do CNJ
+A implantação e monitoramento do PDTI 2024/2026 dar-se-á através de ciclos
+anuais e trimestrais. Sendo só ciclos anuais referente ao acompanhamento e
+implantação dos planos táticos vinculantes e indicadores, e os ciclos trimestrais o
+monitoramento da execução dos planos táticos. Uma ação específica no portfólio de
+ações será criada para o registro dos ciclos de monitoramento do PDTI.
+12. CONSIDERAÇÕES FINAIS
+A área de Tecnologia da Informação do TJPB possui um papel essencial e deve
+ser considerada como área estratégica. Vale ressaltar, os serviços de tecnologia da
+informação impactam diretamente na efetividade dos serviços prestados à sociedade e
+atualmente há a construção de um portfólio de serviços digitais através da elaboração de
+um plano de transformação digital, projeto este sendo conduzido pelo grupo de trabalho
+multidisciplinar, instituído através do Ato da Presidência nº 71/2021, que tem como
+objetivo construir a minuta do Plano de Transformação Digital do Tribunal de Justiça da
+Paraíba (PTD- TJPB).
+Diante disso, o PDTI é o instrumento de gestão tática que proporciona uma visão
+geral do planejamento e da estratégia de TI (Compliance) e se concretiza como uma
+ferramenta de gestão e governança de TI que busca o controle e o acompanhamento
+das demandas de TI para o atingimento dos objetivos estratégicos definidos em âmbito
+nacional, através dos normativos do CNJ, e no âmbito da gestão atual do TJPB.
+Por fim, é fato que a execução dos projetos e ações de TI não depende
+exclusivamente da DITEC. É necessário apoio de todos os setores envolvidos,
+principalmente o demandante e área de negócio que definem requisitos, funcionalidades
+e devem, também, contribuir na sustentação do serviço criado. Fatores como
+disponibilidade financeira e orçamentária, celeridade nos processos de contratação de TI
+e apoio da alta administração são imprescindíveis para o alcance efetivo dos resultados
+e objetivos. Sobretudo, as decisões oriundas dos Comitês de TI tornam-se cada vez
+mais essenciais para o cumprimento da gestão operacional, tática e estratégica de TI.
+13.ANEXOS
+a. Portfólio de Projetos de TI;
+b. Portaria DITEC nº 04/2026 - Atualização do PDTI
+c. Plano de Contratações de TI 2026;
+d. Plano de Capacitações de TI 2026;
+e. Plano de Trabalho da ENTIC-JUD atualizado até março de 2026;
+f. Ata de Deliberação do CGovTI aprovando a extensão do PTD para 2026 e
+inclusão no PDTI.
+
+PORTARIA DITEC Nº 04, DE 16 DE MARÇO DE 2026 (Anexo b)
+Art. 1º Atualizar o Plano Diretor de Tecnologia da Informação (PDTI) do Tribunal de Justiça da Paraíba, originalmente aprovado para o biênio 2024-2025, estendendo sua vigência para compreender o período de 2024 a 2026.
+Art. 2º O PDTI passa a ser referenciado como o plano tático para o triênio 2024-2026, mantendo-se os seus pilares estratégicos, com os ajustes necessários no cronograma de projetos, ações, metas e outros planos táticos de TI, vinculados ao PDTI, para o ano de 2026.

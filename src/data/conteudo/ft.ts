@@ -1239,7 +1239,7 @@ O **eMAG** adapta as diretrizes WCAG ao governo brasileiro. Os quatro princípio
     titulo: 'Normas de TIC do Judiciário', tituloCurto: 'Normas do CNJ',
     fases: [
       licao({
-        titulo: 'ENTIC-JUD e o plano diretor do TJPB', rotulo: 'Resolução 370/2021 e PDTI', incidencia: 'alta', edital: ['FT33', 'FT40', 'FT19'],
+        titulo: 'ENTIC-JUD e o plano diretor do TJPB', rotulo: 'Resolução 370/2021 e PDTI', incidencia: 'alta', edital: ['FT33', 'FT19'],
         dicas: ['Dois comitês parecidos têm papéis diferentes: um governa, o outro gere.', 'Guarde os números: vigência, meta e periodicidade.'],
         resumo: `
 A **Resolução CNJ 370/2021** criou a **ENTIC-JUD** para 2021 a 2026. Ela é o principal instrumento de governança ágil e transformação digital do Judiciário. Revogou a Resolução 211/2015.
@@ -1268,12 +1268,9 @@ O **PETIC** pôde ser usado até um ano após a vigência da norma. Depois, suas
 Os arts. 39 e 40, sobre política e comitê de segurança, foram **revogados** pela Resolução 396/2021.
 
 ## PDTI do TJPB
-Leia o documento no site do TJPB. Aqui estão só os pontos já confirmados:
-- É o plano **tático** de TI. O Comitê Gestor de TI (CGTI) elabora, coordena e revisa. O Comitê de Governança de TI (CGovTI) homologa.
-- Foi feito para 2024 e 2025. Em **02/03/2026**, o CGovTI aprovou a extensão até o fim de **2026**, a pedido da DITEC.
-- Segue a ENTIC-JUD e a estratégia do TJPB (Resolução 35/2020). Não há PETI próprio neste ciclo.
-- O Plano de Transformação Digital também passou a valer em 2026, monitorado pelo PDTI.
-- Metas citadas: ao menos **70%** das contratações planejadas, mínimo de **90 pontos** no iGovTIC-JUD, processamento com uso médio abaixo de **80%** e ao menos **20%** de armazenamento livre.
+- É o plano **tático** de TI do tribunal, alinhado à ENTIC-JUD. O Comitê Gestor de TI (CGTI) conduz, coordena e revisa. O Comitê de Governança de TI (CGovTI) homologa.
+- Foi feito para 2024 e 2025. Em **02/03/2026**, o CGovTI aprovou a extensão até o fim de **2026**.
+- O último módulo desta trilha detalha o plano: gestão, indicadores, metas e equipe.
 
 > Pegadinha FGV: os 75% da ENTIC são de órgãos com maturidade satisfatória, não a nota de cada tribunal.
 `,
@@ -1756,6 +1753,205 @@ Revogou a Resolução 332/2020. Foi alterada pela Resolução 674/2026, na compo
             ],
             certa: 'A',
             porque: 'O art. 19, § 3º, IV, veda ferramentas privadas ou externas para processar dados sob segredo de justiça, salvo se anonimizados na origem ou com mecanismos que garantam proteção efetiva. A IA generativa é admitida como apoio, e resumir documentos é, em regra, de baixo risco. Mencioná-la na decisão é opcional e não resolve o sigilo.',
+          },
+        ],
+      }),
+    ],
+  }, {
+    titulo: 'Plano Diretor de TI do TJPB (PDTI 2024–2026)', tituloCurto: 'PDTI do TJPB',
+    fases: [
+      licao({
+        titulo: 'PDTI do TJPB: papel, vigência e gestão', rotulo: 'PDTI: papel e vigência', incidencia: 'média', edital: ['FT40'],
+        dicas: ['Separe quem conduz, quem homologa e quem publica.', 'Pergunte sempre: estratégico, tático ou operacional?'],
+        resumo: `
+O **PDTI** é o instrumento de diagnóstico, planejamento e gestão de TI de um órgão em um período. No TJPB, ele é o plano **tático** de TI e cobre **três anos**: 2024, 2025 e 2026.
+
+## De onde ele vem
+- Segue a **Resolução CNJ 370/2021** (ENTIC-JUD) e a **Resolução 35/2020** do TJPB, que é a estratégia do tribunal para 2021 a 2026. Adota os mesmos princípios e diretrizes das duas.
+- O tribunal **não terá PETI próprio** enquanto valer a atual ENTIC-JUD. A estratégia vem direto da resolução.
+- A metodologia é o Guia de PDTI do SISP, versão 2.1. Projetos e ações seguem o processo **PGPA**.
+
+## Quem faz o quê
+| Quem | Papel no plano |
+| CGTI (Comitê Gestor de TI) | conduz, coordena, revisa e monitora a execução |
+| CGovTI (Comitê de Governança de TI) | homologa o plano e prioriza as demandas |
+| DITEC (Diretoria de TI) | executa e publicou a portaria de atualização |
+
+A DITEC tem **quatro gerências** (Processo Judicial Eletrônico, Sistemas, Infraestrutura, Atendimento e Suporte) e **14 coordenações**.
+
+## A extensão para 2026
+1. O plano nasceu para o biênio 2024-2025.
+2. Em **02/03/2026**, o CGovTI aprovou a extensão, para não elaborar um plano novo só para um ano.
+3. A **Portaria DITEC 04/2026**, de 16 de março, formalizou a mudança.
+
+A extensão manteve metodologia, princípios, diretrizes e estrutura. Mudaram o plano de trabalho da ENTIC-JUD, o portfólio de projetos, o orçamento e as contratações.
+
+## Demandas e monitoramento
+- A demanda é **aprovada**, depois **priorizada**, e só começa se houver recursos.
+- Os **slots** limitam quantas demandas são executadas ao mesmo tempo.
+- Ciclos **anuais**: planos táticos vinculantes e indicadores. Ciclos **trimestrais**: execução dos planos táticos.
+
+## Plano de Transformação Digital (PTD)
+Instituído pelo Ato da Presidência 76/2024, foi incluído no PDTI e vale também em 2026. Tem **três eixos**: transformação digital de serviços; integração de canais digitais; estratégia de monitoramento e avaliação.
+
+> Pegadinha FGV: a Resolução 370/2021 lista quatro ações de transformação digital, com a interoperabilidade de sistemas. O PTD do TJPB declara três eixos.
+`,
+        fonte: { nome: 'PDTI 2024/2026 do TJPB', url: 'https://www.tjpb.jus.br/plano-diretor-de-ti-pdti-2024/2026' },
+        literais: [
+          ['pdti', 'PDTI do TJPB, seção 1 (trecho)', 'o PDTI materializa o planejamento [[tático]] da gestão de TI para um período de [[três]] anos', ['estratégico', 'operacional', 'dois', 'cinco']],
+          ['pdti', 'PDTI do TJPB, seção 1 (trecho)', 'Assim, não haverá elaboração específica de um plano [[estratégico]] de TI (PETI) durante a vigência da atual ENTIC-JUD.', ['orçamentário', 'operacional', 'emergencial']],
+          ['pdti', 'PDTI do TJPB, seção 7 (trecho)', 'O gerenciamento de recursos é feito através de “slots”, conceito este que limita a capacidade de execução [[simultânea]] de demandas em detrimento da quantidade de recursos.', ['trimestral', 'remota', 'terceirizada']],
+          ['pdti', 'PDTI do TJPB, seção 11 (trecho)', 'Sendo só ciclos [[anuais]] referente ao acompanhamento e implantação dos planos táticos vinculantes e indicadores, e os ciclos [[trimestrais]] o monitoramento da execução dos planos táticos.', ['mensais', 'semestrais', 'bienais']],
+        ],
+        lacunas: [
+          ['No TJPB, a demanda de TI aprovada passa depois por uma [[priorização]] e só começa se houver recursos disponíveis.', ['licitação', 'auditoria', 'consulta pública'], { titulo: 'Gestão de demandas' }],
+          ['A extensão do plano foi aprovada pelo [[CGovTI]] e formalizada por portaria da [[DITEC]].', ['CNJ', 'TCU', 'SISP'], { titulo: 'Atualização do plano' }],
+          ['O Plano de Transformação Digital do TJPB tem três eixos: transformação digital de [[serviços]], integração de [[canais]] digitais e estratégia de [[monitoramento]] e avaliação.', ['cargos', 'contratos', 'orçamento'], { titulo: 'Transformação digital' }],
+        ],
+      }),
+      licao({
+        titulo: 'PDTI do TJPB: indicadores, metas e equipe', rotulo: 'PDTI: metas e equipe', incidencia: 'média', edital: ['FT40'],
+        dicas: ['Monte pares: indicador de um lado, número do outro.', 'Não misture a meta do tribunal com a meta nacional.'],
+        resumo: `
+O PDTI mede os objetivos estratégicos com **OKR** (objetivos e resultados-chave). O CNJ sugere os indicadores no Guia da ENTIC-JUD, e cada órgão escolhe os mais adequados à sua realidade. O CGTI e o CGovTI acompanham. A aferição é **anual**, pela Coordenação de Gestão e Governança de TI (**COGTI**).
+
+## Metas do TJPB
+| Indicador | Meta |
+| Satisfação dos usuários de TI | “bom” ou “ótimo” em 90% da pesquisa |
+| Demandas executadas no cronograma | 90% dos projetos do portfólio |
+| Capacitações do plano anual | 90% em 2024; 95% em 2025 e 2026 |
+| Processo de gestão de pessoas de TI | 80% das atividades |
+| Inovação e IA | ao menos 1 iniciativa por ano no repositório nacional |
+| iGovTIC-JUD | mínimo de 90 pontos, nível de excelência |
+| Plano de contratações de TI | mínimo de 70% das contratações |
+| Plano de continuidade | ao menos 1 revisão por ano |
+| Ações de infraestrutura | mínimo de 80% das ações |
+
+Em segurança, a meta é executar no prazo os planos de gestão de identidade e de proteção da infraestrutura crítica, ligados à Resolução CNJ 396/2021.
+
+## O que entra nas ações de infraestrutura
+- Uso médio de processamento **inferior a 80%**.
+- Ao menos **20%** do armazenamento livre.
+- Data center **replicado** em local seguro, fora do prédio do principal.
+- **Plano de saída** e **matriz de riscos** para o que está na nuvem.
+- Estímulo a começar serviços **novos na nuvem**.
+
+## Força de trabalho (dados de 2025)
+| Cargo de TI do quadro permanente | Vagas previstas |
+| Analista, Desenvolvimento de Sistemas | 60 |
+| Analista, Infraestrutura de TI | 30 |
+| Analista, Banco de Dados | 10 |
+| Técnico, Tecnologia da Informação | 168 |
+
+São **268** cargos: **40** ocupados e **228** vagos. O próprio plano reconhece que falta pessoal.
+
+O porte da equipe depende do total de usuários de recursos de TI (**TURTIC**): usuários internos + 10% dos externos. No TJPB, 4.720 + 14.544 = **19.264**. Com esse total, o Guia recomenda ao menos **160** cargos no quadro permanente e **246** pessoas, somando comissionados e terceirizados.
+
+> Pegadinha FGV: 75% é a meta nacional de órgãos com maturidade satisfatória. A meta do TJPB no iGovTIC-JUD é de 90 pontos.
+`,
+        fonte: { nome: 'PDTI 2024/2026 do TJPB', url: 'https://www.tjpb.jus.br/plano-diretor-de-ti-pdti-2024/2026' },
+        literais: [
+          ['pdti', 'PDTI do TJPB, seção 5, iGovTIC-JUD (trecho)', 'Meta: atingir o nível de [[excelência]], ou seja, no mínimo [[90 (noventa)]] pontos no índice.', ['aprimoramento', 'satisfação', '70 (setenta)', '75 (setenta e cinco)']],
+          ['pdti', 'PDTI do TJPB, seção 5, contratações (trecho)', 'Meta: alcançar, no mínimo, [[70%]] das contratações constantes na última versão do plano.', ['50%', '80%', '95%']],
+          ['pdti', 'PDTI do TJPB, seção 5, capacitação (trecho)', 'Meta: Realizar em 2024 ([[90%]]) e em 2025 e 2026 ([[95%]]) das capacitações previstas no plano', ['70%', '75%', '80%']],
+          ['pdti', 'PDTI do TJPB, seção 5, infraestrutura (trecho)', 'Manter capacidade de processamento de dados e sistemas com comprometimento médio [[inferior]] a 80% do poder de processamento. Envidar esforços para manter a capacidade de armazenamento de dados com espaço livre de, no mínimo, [[20%]] do espaço total de armazenamento.', ['superior', 'igual', '10%', '50%']],
+        ],
+        lacunas: [
+          ['A aferição dos indicadores do PDTI é [[anual]] e cabe à [[COGTI]].', ['mensal', 'trimestral', 'GEINF', 'Presidência'], { titulo: 'Acompanhamento' }],
+          ['No cálculo do TURTIC, somam-se os usuários internos e [[10%]] dos usuários externos.', ['1%', '25%', '50%'], { titulo: 'Porte da equipe' }],
+          ['Dos 268 cargos de TI previstos no TJPB, 60 são de analista em [[Desenvolvimento de Sistemas]] e 168 são de [[técnico]].', ['Banco de Dados', 'Infraestrutura de TI', 'assistente', 'auditor'], { titulo: 'Quadro de pessoal' }],
+        ],
+      }),
+      missao({
+        titulo: 'Plano Diretor de TI do TJPB', rotulo: 'PDTI do TJPB', nivel: 'Médio',
+        dicas: ['Leia quem aprova, quem conduz e quem executa.', 'Confira cada número com o indicador certo.'],
+        questoes: [
+          {
+            licoes: [20],
+            enunciado: 'Lúcia, servidora recém-nomeada do TJPB, afirmou em uma reunião que, além do PDTI 2024-2026, o tribunal precisa elaborar um Plano Estratégico de TI (PETI) para o período da atual ENTIC-JUD.',
+            comando: 'Com base no PDTI do TJPB, a afirmação está',
+            alternativas: [
+              'incorreta, pois não haverá PETI específico durante a vigência da atual ENTIC-JUD.',
+              'correta, pois o PDTI cuida só da operação diária e não se liga à estratégia.',
+              'correta, pois a Resolução CNJ nº 370/2021 obriga cada órgão a manter um PETI próprio.',
+              'incorreta, pois o PDTI foi substituído em 2026 pelo Plano de Transformação Digital.',
+              'incorreta, pois o plano tático de TI dos tribunais estaduais é elaborado pelo CNJ.',
+            ],
+            certa: 'A',
+            porque: 'O PDTI é o plano tático e se alinha diretamente à ENTIC-JUD, por isso o tribunal dispensou um PETI próprio nesse período. A Resolução 370/2021 permitiu o plano estratégico antigo só por um ano e mandou levar suas linhas ao plano diretor. O Plano de Transformação Digital foi incluído no PDTI, não o substituiu.',
+          },
+          {
+            licoes: [20],
+            enunciado: ['Sobre a atualização do PDTI do TJPB para abranger 2026, avalie as afirmativas a seguir e assinale (V) para a verdadeira e (F) para a falsa.', '( ) A extensão do prazo foi aprovada pelo Comitê de Governança de TI e formalizada por portaria da Diretoria de TI.', '( ) Os princípios e as diretrizes do plano original foram trocados por outros.', '( ) O plano atualizado passou a abrigar o monitoramento das ações do Plano de Transformação Digital em 2026.'],
+            comando: 'A sequência correta é',
+            alternativas: ['F – F – V.', 'V – V – F.', 'F – V – V.', 'V – F – F.', 'V – F – V.'],
+            certa: 'E',
+            porque: 'O CGovTI aprovou a extensão em 02/03/2026, e a Portaria DITEC 04/2026 a formalizou. A extensão preservou metodologia, princípios, diretrizes e estrutura; mudaram portfólio, orçamento, contratações e plano de trabalho. O Plano de Transformação Digital passou a valer também em 2026, acompanhado pelo PDTI.',
+          },
+          {
+            licoes: [20],
+            enunciado: 'O coordenador Heitor organiza o calendário de monitoramento do PDTI do TJPB. Ele precisa definir a frequência de dois acompanhamentos: o dos indicadores e planos táticos vinculantes, e o da execução dos planos táticos.',
+            comando: 'De acordo com o plano, esses ciclos são, respectivamente,',
+            alternativas: ['trimestrais e anuais.', 'anuais e trimestrais.', 'mensais e semestrais.', 'semestrais e anuais.', 'anuais e bienais.'],
+            certa: 'B',
+            porque: 'O plano prevê ciclos anuais para os planos táticos vinculantes e os indicadores, e ciclos trimestrais para a execução dos planos táticos. A opção que inverte os dois é a armadilha mais comum. O biênio aparece na Resolução 370/2021, mas para a revisão da ENTIC-JUD.',
+          },
+          {
+            licoes: [20],
+            enunciado: 'No TJPB, todos os slots da Gerência de Sistemas estão ocupados. Uma diretoria teve uma nova demanda de sistema aprovada e quer que o trabalho comece no mesmo dia, em paralelo aos demais projetos.',
+            comando: 'Segundo o modelo de gestão de demandas do PDTI, é correto afirmar que a demanda',
+            alternativas: [
+              'deve começar no mesmo dia, pois a aprovação garante a execução imediata.',
+              'depende só da liberação de um slot, pois a aprovação dispensa a priorização.',
+              'deve ser recusada em definitivo, pois os slots são fixados para todo o triênio.',
+              'depende ainda de priorização pelo Comitê de Governança de TI e de recursos disponíveis.',
+              'deve tomar o lugar do projeto mais antigo da gerência, que é suspenso.',
+            ],
+            certa: 'D',
+            porque: 'A demanda passa por aprovação, depois por priorização pelo CGovTI, e só é executada com recursos disponíveis. Os slots limitam a execução simultânea. O plano não prevê começo imediato por aprovação, nem troca automática pelo projeto mais antigo. Também não basta vagar um slot: a priorização vem antes.',
+          },
+          {
+            licoes: [21],
+            enunciado: ['Em um cenário hipotético, a equipe do TJPB apurou os resultados a seguir para 2026.', 'I. 92% de avaliações “bom” ou “ótimo” na pesquisa de satisfação dos usuários de TI.', 'II. 93% das capacitações previstas no plano anual realizadas.', 'III. 72% das contratações do plano de contratações de TI realizadas.'],
+            comando: 'Considerando apenas os percentuais fixados no PDTI, foi alcançada a meta em',
+            alternativas: ['I, apenas.', 'II, apenas.', 'I e III, apenas.', 'II e III, apenas.', 'I, II e III.'],
+            certa: 'C',
+            porque: 'As metas são de 90% para a satisfação e de 70% para as contratações, e os dois resultados passaram do mínimo. Para as capacitações, o percentual foi de 90% só em 2024. Em 2025 e 2026 ele subiu para 95%, e 93% não basta.',
+          },
+          {
+            licoes: [21, 14],
+            enunciado: 'Suponha que o TJPB tenha obtido 82 pontos no iGovTIC-JUD em 2025. O servidor Mauro concluiu que a meta do PDTI foi cumprida, porque a ENTIC-JUD menciona 75%.',
+            comando: 'A respeito dessa conclusão, é correto afirmar que a meta do PDTI',
+            alternativas: [
+              'foi atingida, pois o resultado supera os 75% previstos na ENTIC-JUD.',
+              'não foi atingida, pois o plano fixa o mínimo de 90 pontos.',
+              'não foi atingida, pois o plano exige 95 pontos a partir de 2025.',
+              'foi atingida, pois o plano fixa o mínimo de 80 pontos.',
+              'só pode ser avaliada no fim do triênio, quando o índice é apurado.',
+            ],
+            certa: 'B',
+            porque: 'O PDTI quer o nível de excelência, com no mínimo 90 pontos, em cada ano. Os 75% da ENTIC-JUD são a parcela de órgãos que devem ter maturidade satisfatória no país, não a nota de um tribunal. O 95% é da meta de capacitação, e a apuração do índice é anual.',
+          },
+          {
+            licoes: [21],
+            enunciado: 'Um tribunal tem 5.000 usuários internos e 120.000 usuários externos de recursos de TI. A equipe vai calcular o total de usuários (TURTIC) com a fórmula do Guia da ENTIC-JUD, a mesma usada no PDTI do TJPB.',
+            comando: 'O valor obtido é',
+            alternativas: ['17.000.', '12.500.', '6.200.', '125.000.', '120.500.'],
+            certa: 'A',
+            porque: 'A fórmula soma todos os usuários internos a 10% dos externos: 5.000 + 12.000 = 17.000. Somar tudo daria 125.000. Aplicar 10% sobre o total daria 12.500, e aplicar 10% sobre os internos daria 120.500.',
+          },
+          {
+            licoes: [21],
+            enunciado: 'As ações a seguir fazem parte do aperfeiçoamento da infraestrutura previsto no PDTI do TJPB, à exceção de uma. Assinale-a.',
+            alternativas: [
+              'Manter o uso médio de processamento abaixo de 80%.',
+              'Manter ao menos 20% do espaço de armazenamento livre.',
+              'Replicar o data center em prédio diferente do principal.',
+              'Elaborar plano de saída e matriz de riscos dos serviços em nuvem.',
+              'Priorizar o data center próprio para iniciar os serviços novos.',
+            ],
+            certa: 'E',
+            porque: 'O plano manda fazer o contrário: promover ações para que serviços novos comecem na nuvem. As outras quatro ações estão na lista, e a meta é cumprir ao menos 80% delas. O plano de saída e a matriz de riscos existem justamente porque a nuvem é incentivada.',
           },
         ],
       }),
