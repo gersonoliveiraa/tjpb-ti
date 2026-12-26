@@ -1,12 +1,13 @@
 import { useEffect, useRef, useState } from 'react'
-import { faseVizinha, licaoDe, trilhaDe } from '../data/trilhas'
+import { faseVizinha, licaoDe, trilhaDe, trilhaPorId } from '../data/trilhas'
 import { CONSOLOS, ELOGIOS } from '../data/mensagens'
 import { REGRAS } from '../dominio/config'
 import { CONQUISTAS } from '../dominio/conquistas'
 import { sequenciaDeDias } from '../dominio/datas'
 import type { Sessao } from '../dominio/estado'
 import { itemDe } from '../dominio/itens'
-import { chaveDaFase, CHAVE_REVISAO, continuar, descartarSessao, iniciarFase, marcar, pular, respostasCertas, usaVidas, verificar } from '../dominio/sessao'
+import { chaveDaFase, chaveDasQuestoes, CHAVE_REVISAO, continuar, descartarSessao, iniciarFase, marcar, pular, respostasCertas, usaVidas, verificar } from '../dominio/sessao'
+import { iniciarQuestoes } from '../dominio/treino'
 import { agir, perfilAtual, usePerfil, useVidas } from '../estado/loja'
 import { mudarTamanhoTexto, TAMANHOS, useTamanhoTexto } from '../estado/texto'
 import { abrirTrilha } from '../estado/trilha'
@@ -25,7 +26,8 @@ import { dicaDaFase } from './Trilha'
 
 /** Quem veio da Revisão pode ter aberto uma fase de outra trilha: volta para a trilha certa. */
 const mostrarTrilhaDe = (s: Sessao) => { if (s.fase !== null) abrirTrilha(trilhaDe(s.fase)) }
-const sair = (s: Sessao) => { mostrarTrilhaDe(s); irPara(s.modo === 'revisao' ? '/revisao' : '/') }
+const rotaDeVolta = (s: Sessao) => (s.modo === 'revisao' ? '/revisao' : s.modo === 'questoes' ? '/questoes' : '/')
+const sair = (s: Sessao) => { mostrarTrilhaDe(s); irPara(rotaDeVolta(s)) }
 
 function SemVidas({ s }: { s: Sessao }) {
   return (
@@ -54,7 +56,11 @@ function Resumo({ s }: { s: Sessao }) {
     agir((x, t) => iniciarFase(descartarSessao(x, s.chave), id, t))
     substituirPor(`/atividade/${chaveDaFase(id)}`)
   }
-  const titulo = s.modo === 'revisao' ? 'Revisão concluída!' : s.modo === 'treino' ? 'Treino concluído!' : r.aprovado ? 'Fase concluída!' : 'Quase lá!'
+  const maisQuestoes = () => {
+    agir((x, t) => iniciarQuestoes(descartarSessao(x, s.chave), trilhaPorId(s.trilha)!, REGRAS.tamanhoTreino, t))
+    substituirPor(`/atividade/${chaveDasQuestoes(s.trilha!)}`)
+  }
+  const titulo = s.modo === 'revisao' ? 'Revisão concluída!' : s.modo === 'treino' || s.modo === 'questoes' ? 'Treino concluído!' : r.aprovado ? 'Fase concluída!' : 'Quase lá!'
   return (
     <main className="tela-cheia resumo">
       <Coruja humor={r.aprovado ? 'feliz' : 'triste'} tamanho={130} />
@@ -69,8 +75,10 @@ function Resumo({ s }: { s: Sessao }) {
       {r.conquistas.map((id) => <p key={id} className="ganho"><Icone nome="coroa" /> Nova conquista: {CONQUISTAS.find((c) => c.id === id)?.titulo}</p>)}
       <EstadoNuvem />
       {proxima && <button className="botao" onClick={() => abrirFase(proxima.id)}>Próxima: {proxima.tipo === 'licao' ? proxima.rotulo : 'questões'}</button>}
+      {s.modo === 'questoes' && <button className="botao" onClick={maisQuestoes}>Fazer mais {REGRAS.tamanhoTreino}</button>}
+      {s.modo === 'questoes' && r.erros.length > 0 && <button className="botao botao-discreto" onClick={() => { agir((x) => descartarSessao(x, s.chave)); abrirRevisao(r.erros, 'Erros do treino') }}>Rever {r.erros.length === 1 ? 'o erro' : `os ${r.erros.length} erros`}</button>}
       {!r.aprovado && <button className="botao" onClick={() => abrirFase(s.fase!)}>Tentar de novo</button>}
-      <button className={`botao ${proxima || !r.aprovado ? 'botao-discreto' : ''}`} onClick={() => fechar(s.modo === 'revisao' ? '/revisao' : '/')}>{s.modo === 'revisao' ? 'Voltar à Revisão' : 'Voltar à trilha'}</button>
+      <button className={`botao ${proxima || !r.aprovado || s.modo === 'questoes' ? 'botao-discreto' : ''}`} onClick={() => fechar(rotaDeVolta(s))}>{s.modo === 'revisao' ? 'Voltar à Revisão' : s.modo === 'questoes' ? 'Voltar às Questões' : 'Voltar à trilha'}</button>
     </main>
   )
 }
@@ -85,7 +93,7 @@ export function Atividade({ chave }: { chave: string }) {
   const id = s?.fila[0]
   const numero = s ? s.resolvidos.length + s.fila.length * 1000 : 0
 
-  useEffect(() => { if (!s) substituirPor(chave === CHAVE_REVISAO ? '/revisao' : '/') }, [s, chave])
+  useEffect(() => { if (!s) substituirPor(chave === CHAVE_REVISAO ? '/revisao' : chave.startsWith('questoes-') ? '/questoes' : '/') }, [s, chave])
   useEffect(() => { corpo.current?.scrollTo(0, 0) }, [id, numero])
   useEffect(() => { if (s?.resumo && perfilAtual().config.sons) tocar('fim') }, [Boolean(s?.resumo)])
 
@@ -101,7 +109,7 @@ export function Atividade({ chave }: { chave: string }) {
   const pronto = !s.marcacao.includes(null)
   const repetindo = id in s.primeira && !c
   const indice = s.resolvidos.length
-  const fala = c ? (c.certo ? ELOGIOS : CONSOLOS)[indice % (c.certo ? ELOGIOS : CONSOLOS).length] : repetindo ? 'De novo este! Agora vai.' : dicaDaFase(item.fase, indice)
+  const fala = c ? (c.certo ? ELOGIOS : CONSOLOS)[indice % (c.certo ? ELOGIOS : CONSOLOS).length] : repetindo ? 'De novo este! Agora vai.' : item.tipo === 'questao' && item.minha ? 'Esta é do seu caderno. Leia com calma.' : dicaDaFase(item.fase, indice)
   const etapa = s.modo !== 'fase' ? null : repetindo ? 'Revisão dos erros' : lacuna ? (item.exercicio.tipo === 'literal' ? 'Memorização' : 'Fixação') : null
 
   const conferir = () => {
@@ -128,7 +136,7 @@ export function Atividade({ chave }: { chave: string }) {
         <div className="fala"><Balao lado="direita">{fala}</Balao><Coruja humor={c ? (c.certo ? 'feliz' : 'triste') : 'normal'} tamanho={80} /></div>
         {lacuna
           ? <ExercicioLacunas key={`${id}-${numero}`} exercicio={item.exercicio} semente={`${s.semente}-${id in s.primeira && !c ? 'r' : ''}`} marcacao={s.marcacao} correcao={c} aoMarcar={(m) => agir((x) => marcar(x, chave, m))} />
-          : <ExercicioQuestao key={id} trilha={item.trilha} questao={item.questao} marcacao={s.marcacao} correcao={c} aoMarcar={(m) => agir((x) => marcar(x, chave, m))} />}
+          : <ExercicioQuestao key={id} item={item} marcacao={s.marcacao} correcao={c} aoMarcar={(m) => agir((x) => marcar(x, chave, m))} />}
       </main>
       <footer className={`atividade-rodape ${c ? (c.certo ? 'certo' : 'errado') : ''}`}>
         <div className="rodape-conteudo">

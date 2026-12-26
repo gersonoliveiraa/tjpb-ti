@@ -29,12 +29,12 @@ describe('trilhas juntas', () => {
     unico(FASES.map((f) => f.id))
     unico(TRILHAS.flatMap((t) => t.modulos.map((m) => m.id)))
     unico(CONQUISTAS.map((c) => c.id))
-    expect(ITENS.size).toBe(TRILHAS.reduce((n, t) => n + t.lacunas.length + t.questoes.length, 0))
+    expect(ITENS.size).toBe(TRILHAS.reduce((n, t) => n + t.lacunas.length + t.questoes.length + t.extras.length, 0))
   })
   it('mantêm as fases na faixa da própria trilha', () => { for (const t of TRILHAS) for (const f of t.fases) expect(trilhaDe(f.id)).toBe(t) })
   it('não repetem enunciado', () => {
     const vistos = new Map<string, string>()
-    for (const t of TRILHAS) for (const q of t.questoes) {
+    for (const t of TRILHAS) for (const q of [...t.questoes, ...t.extras]) {
       const k = [...q.enunciado, q.codigo ?? '', q.comando ?? '', ...q.alternativas.map((a) => a.texto)].join('|')
       expect(vistos.get(k), `${t.id}-q${q.numero}`).toBeUndefined()
       vistos.set(k, `${t.id}-q${q.numero}`)

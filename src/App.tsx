@@ -20,6 +20,8 @@ import { Edital } from './paginas/Edital'
 import { Material } from './paginas/Material'
 import { Perfil } from './paginas/Perfil'
 import { Plano } from './paginas/Plano'
+import { Questoes } from './paginas/Questoes'
+import { Minhas } from './paginas/Minhas'
 import { Ranking } from './paginas/Ranking'
 import { Registro } from './paginas/Registro'
 import { Revisao } from './paginas/Revisao'
@@ -71,7 +73,7 @@ export function App() {
     '': <Trilha key={`${e.id}/${trilha.id}`} trilha={trilha} aoMudarModulo={mudarModulo} />,
     revisao: <Revisao />, ranking: <Ranking />, perfil: <Perfil key={e.id} />, ajustes: <Ajustes />, registro: <Registro />, android: <Android />,
     material: <Material trilha={trilhaPorId(parametro) ?? trilha} numero={Number(segundo) || undefined} />,
-    plano: <Plano key={e.id} />, simulado: <Simulado qual={parametro} />, discursiva: <Discursiva id={parametro} />, edital: <Edital />,
+    plano: <Plano key={e.id} />, questoes: <Questoes key={e.id} />, minhas: <Minhas key={e.id} />, simulado: <Simulado qual={parametro} />, discursiva: <Discursiva id={parametro} />, edital: <Edital />,
   }
   const naTrilha = !(base in paginas) || base === ''
   const vencidos = cartoesVencidos(e, Date.now()).length
@@ -81,7 +83,7 @@ export function App() {
     else { irPara('/'); setTimeout(() => irAoModulo(m), 60) }
   }
   const mudarTrilha = (t: DadosDaTrilha) => { abrirMenu(false); abrirTrilha(t); if (!naTrilha) irPara('/') }
-  const abaDe: Record<string, string> = { ajustes: '/perfil', registro: '/perfil', material: '/', edital: '/', simulado: '/plano', discursiva: '/plano', android: '/' }
+  const abaDe: Record<string, string> = { ajustes: '/perfil', registro: '/perfil', material: '/', edital: '/', simulado: '/plano', questoes: '/plano', minhas: '/plano', discursiva: '/plano', android: '/' }
   const ativa = abaDe[base] ?? `/${base}`
 
   return (
@@ -112,6 +114,8 @@ export function App() {
           <div className="menu-extra">
             <button onClick={() => { abrirMenu(false); irPara('/material') }}><Icone nome="livro" /> Material de estudo</button>
             <button onClick={() => { abrirMenu(false); irPara('/edital') }}><Icone nome="lista" /> Edital item por item</button>
+            <button onClick={() => { abrirMenu(false); irPara('/questoes') }}><Icone nome="alvo" /> Questões por matéria</button>
+            <button onClick={() => { abrirMenu(false); irPara('/minhas') }}><Icone nome="lapis" /> Minhas questões</button>
             <button onClick={() => { abrirMenu(false); irPara('/simulado') }}><Icone nome="relogio" /> Simulados</button>
             <button onClick={() => { abrirMenu(false); irPara('/discursiva') }}><Icone nome="lapis" /> Prova discursiva</button>
             <button onClick={() => { abrirMenu(false); irPara('/registro') }}><Icone nome="escudo" /> Fontes e correções</button>

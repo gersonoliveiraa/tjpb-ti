@@ -28,7 +28,7 @@ export function conferirEstrutura(t: ConteudoDaTrilha): string[] {
 export function conferirQuestoes(t: ConteudoDaTrilha): string[] {
   const erros: string[] = []
   const vistas = new Set<string>()
-  for (const q of t.questoes) {
+  for (const q of [...t.questoes, ...t.extras]) {
     const o = `Questão ${q.numero}`
     const textos = q.alternativas.map((a) => a.texto.trim())
     if (textos.length !== 5 || textos.some((x) => !x)) erros.push(`${o}: precisa de 5 alternativas`)
@@ -41,16 +41,19 @@ export function conferirQuestoes(t: ConteudoDaTrilha): string[] {
     vistas.add(chave)
   }
   // Letras equilibradas: ninguém deve acertar chutando sempre a mesma.
-  if (t.questoes.length >= 16) for (const l of LETRAS) {
-    const n = Object.values(t.gabarito).filter((x) => x === l).length / t.questoes.length
-    if (n < 0.1 || n > 0.32) erros.push(`Letra ${l} é gabarito de ${Math.round(n * 100)}% das questões (entre 10% e 32%)`)
+  for (const [nome, lista] of [['missões', t.questoes], ['treino', t.extras]] as const) if (lista.length >= 10) for (const l of LETRAS) {
+    const n = lista.filter((q) => t.gabarito[q.numero] === l).length / lista.length
+    if (n < 0.1 || n > 0.32) erros.push(`Letra ${l} é gabarito de ${Math.round(n * 100)}% das questões de ${nome} (entre 10% e 32%)`)
   }
   // A certa também não pode se entregar pelo tamanho.
-  const maior = t.questoes.filter((q) => {
-    const certa = q.alternativas.find((a) => a.letra === t.gabarito[q.numero])!.texto.length
-    return q.alternativas.every((a) => a.letra === t.gabarito[q.numero] || a.texto.length < certa * 0.85)
-  })
-  if (t.questoes.length >= 16 && maior.length / t.questoes.length > 0.25) erros.push(`A certa é bem mais longa que as outras em ${maior.length} questões (máximo 25%): ${maior.map((q) => q.numero).join(', ')}`)
+  for (const lista of [t.questoes, t.extras]) {
+    const maior = lista.filter((q) => {
+      const certa = q.alternativas.find((a) => a.letra === t.gabarito[q.numero])!.texto.length
+      return q.alternativas.every((a) => a.letra === t.gabarito[q.numero] || a.texto.length < certa * 0.85)
+    })
+    if (lista.length >= 10 && maior.length / lista.length > 0.25) erros.push(`A certa é bem mais longa que as outras em ${maior.length} questões (máximo 25%): ${maior.map((q) => q.numero).join(', ')}`)
+  }
+  for (const q of t.extras) for (const l of t.comentarios[q.numero].licoes) if (!t.licoes[l - 1]) erros.push(`Questão ${q.numero}: lição ${l} não existe`)
   return erros
 }
 

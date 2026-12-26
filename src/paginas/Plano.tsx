@@ -1,18 +1,19 @@
 import { useMemo, useState } from 'react'
-import { CADERNOS, linkDoCaderno } from '../data/gran'
-import { nomeDaFase, numeroDaFase, trilhaDe, TRILHAS } from '../data/trilhas'
+import { nomeDaFase, numeroDaFase, trilhaDe } from '../data/trilhas'
 import type { Fase } from '../data/tipos'
 import { REGRAS } from '../dominio/config'
 import { diaLocal } from '../dominio/datas'
-import { atrasadas, blocoFeito, chaveDoPlano, DIA_DA_PROVA, diasEntre, iniciarPlano, montarPlano, refazerPlano, registrarQuestoes, resumoDaMateria, type BlocoDoDia, type DiaDoPlano, type Extra } from '../dominio/plano'
-import { faseConcluida, faseLiberada, fasesConcluidas } from '../dominio/progresso'
+import { atrasadas, blocoFeito, chaveDoPlano, DIA_DA_PROVA, diasEntre, iniciarPlano, montarPlano, refazerPlano, type BlocoDoDia, type DiaDoPlano, type Extra } from '../dominio/plano'
+import { faseConcluida, faseLiberada } from '../dominio/progresso'
 import { chaveDaFase, iniciarFase } from '../dominio/sessao'
+import { restantesDoTreino } from '../dominio/treino'
 import { agir, useAgora, usePerfil } from '../estado/loja'
 import { abrirTrilha } from '../estado/trilha'
 import { irPara } from '../rotas'
 import { Barra } from '../componentes/Barra'
 import { Icone } from '../componentes/Icone'
-import { abrirRevisao, numero } from '../componentes/Indicadores'
+import { abrirRevisao } from '../componentes/Indicadores'
+import { abrirQuestoes } from './Questoes'
 
 const EXTRAS: Record<Extra, { titulo: string; texto: string; rota?: string }> = {
   simulado: { titulo: 'Simulado', texto: 'Faça sem consulta e sem parar.', rota: '/simulado' },
@@ -41,31 +42,18 @@ function LinhaDaFase({ f }: { f: Fase }) {
   )
 }
 
-function Questoes({ dia, bloco }: { dia: string; bloco: BlocoDoDia }) {
+/** O treino do dia daquela matéria. Cada resposta já conta no plano. */
+function Treino({ dia, bloco }: { dia: string; bloco: BlocoDoDia }) {
   const e = usePerfil()
   const r = e.plano[chaveDoPlano(dia, bloco.trilha.id)]
-  const [feitas, mudarFeitas] = useState(r ? String(r.feitas) : '')
-  const [certas, mudarCertas] = useState(r ? String(r.certas) : '')
-  const [aviso, avisar] = useState('')
-  const link = linkDoCaderno(bloco.trilha.id)
-  const caderno = CADERNOS[bloco.trilha.id]
-  const salvar = (ev: React.FormEvent) => {
-    ev.preventDefault()
-    if (Number(certas) > Number(feitas)) return avisar('As certas não podem passar das feitas.')
-    agir((x, t) => registrarQuestoes(x, dia, bloco.trilha.id, Number(feitas), Number(certas), t))
-    avisar('Salvo.')
-  }
-  const n = bloco.questoes
+  const feitas = r?.feitas ?? 0
+  const faltam = Math.max(0, bloco.questoes - feitas)
+  const aberto = restantesDoTreino(e, bloco.trilha.id)
   return (
-    <div className="gran">
-      <p><b>{r ? `${r.feitas} de ${n}` : n} questões FGV</b>{link && <a href={link} target="_blank" rel="noreferrer">Abrir no Gran <Icone nome="seta" tamanho={14} /></a>}</p>
-      {caderno?.aviso && <p className="nota-fonte">{caderno.aviso}</p>}
-      <form onSubmit={salvar}>
-        <label>Feitas<input type="number" inputMode="numeric" min="0" max="500" value={feitas} onChange={(ev) => { mudarFeitas(ev.target.value); avisar('') }} /></label>
-        <label>Certas<input type="number" inputMode="numeric" min="0" max="500" value={certas} onChange={(ev) => { mudarCertas(ev.target.value); avisar('') }} /></label>
-        <button className="botao-mini" disabled={feitas === ''}>Anotar</button>
-      </form>
-      <p role="status" className="nota-fonte">{aviso}</p>
+    <div className="treino-dia">
+      <p><b>{feitas} de {bloco.questoes} questões</b>{feitas > 0 && <span className={r.certas / feitas >= 0.7 ? 'verde' : 'baixo'}>{r.certas} {r.certas === 1 ? 'certa' : 'certas'}</span>}</p>
+      <Barra valor={(100 * Math.min(feitas, bloco.questoes)) / bloco.questoes} rotulo={`Questões de ${bloco.trilha.nome} hoje`} />
+      <button className={`botao ${faltam || aberto ? '' : 'botao-discreto'}`} onClick={() => abrirQuestoes(bloco.trilha, faltam || REGRAS.tamanhoTreino)}>{aberto ? `Continuar: ${aberto === 1 ? 'falta 1' : `faltam ${aberto}`}` : faltam ? `Resolver ${faltam} ${faltam === 1 ? 'questão' : 'questões'}` : `Fazer mais ${REGRAS.tamanhoTreino}`}</button>
     </div>
   )
 }
@@ -83,8 +71,8 @@ function Dia({ d, aberto }: { d: DiaDoPlano; aberto: boolean }) {
         <section key={b.trilha.id} className={`cartao bloco-dia ${blocoFeito(e, d.dia, b) ? 'feito' : ''}`}>
           <h3>{b.trilha.nome}{blocoFeito(e, d.dia, b) && <span className="verde"><Icone nome="check" /></span>}</h3>
           {b.fases.length > 0 && <ul className="tarefas">{b.fases.map((f) => <LinhaDaFase key={f.id} f={f} />)}</ul>}
-          {aberto && b.questoes > 0 && <Questoes key={`${d.dia}${b.trilha.id}`} dia={d.dia} bloco={b} />}
-          {!aberto && b.questoes > 0 && <p className="apagado">{b.questoes} questões FGV no Gran</p>}
+          {aberto && b.questoes > 0 && <Treino dia={d.dia} bloco={b} />}
+          {!aberto && b.questoes > 0 && <p className="apagado">{b.questoes} questões</p>}
         </section>
       ))}
     </div>
@@ -102,7 +90,6 @@ export function Plano() {
   const pendentes = atrasadas(e, plano, hoje)
   const futuros = plano.filter((d) => d.dia > hoje)
   const passados = plano.filter((d) => d.dia < hoje)
-  const trilhas = TRILHAS.filter((t) => t.id in CADERNOS)
   return (
     <div className="pagina">
       <h1>Plano até a prova</h1>
@@ -114,12 +101,13 @@ export function Plano() {
       {!e.planoDesde && faltam > 0 && (
         <section className="cartao">
           <h2>Como funciona</h2>
-          <p>Cada dia tem três matérias. Em cada uma, você faz as fases do app e depois resolve questões da FGV no Gran, já filtradas. Anote quantas acertou: o plano mostra onde falta treino.</p>
+          <p>Cada dia tem três matérias. Em cada uma, você faz as fases do app e depois resolve as questões do dia aqui mesmo, com correção na hora. Os acertos são anotados sozinhos, e o plano mostra onde falta treino.</p>
           <button className="botao" onClick={() => agir(iniciarPlano)}>Começar o plano hoje</button>
         </section>
       )}
+      <button className="linha linha-link extra" onClick={() => irPara('/questoes')}><Icone nome="alvo" /><span className="linha-corpo"><b>Questões por matéria</b><small>Escolha a matéria e resolva no app. Dá para colar as suas.</small></span><Icone nome="seta" /></button>
       <div className="par"><button className="botao botao-discreto" onClick={() => irPara('/simulado')}><Icone nome="relogio" /> Simulados</button><button className="botao botao-discreto" onClick={() => irPara('/discursiva')}><Icone nome="lapis" /> Discursiva</button></div>
-      <label className="chave"><span><b>Questões FGV por dia</b><small>Meta somada das matérias do dia.</small></span>
+      <label className="chave"><span><b>Questões por dia</b><small>Meta somada das matérias do dia.</small></span>
         <select value={e.config.questoesPorDia} onChange={(ev) => { const q = Number(ev.target.value); agir((x) => ({ ...x, config: { ...x.config, questoesPorDia: q } })) }}>{REGRAS.opcoesQuestoesPorDia.map((q) => <option key={q} value={q}>{q}</option>)}</select>
       </label>
 
@@ -133,27 +121,9 @@ export function Plano() {
         </details>
       )}
 
-      <section className="secao">
-        <h2>Questões por matéria</h2>
-        <p className="apagado">As questões ficam no Gran e pedem a sua conta. O filtro já vem com a banca FGV, sem anuladas nem desatualizadas. Totais de 25/12/2026.</p>
-        <ul className="lista">{trilhas.map((t) => {
-          const r = resumoDaMateria(e, t.id, plano)
-          return (
-            <li key={t.id} className="linha materia">
-              <span className="linha-corpo"><b>{t.nome}</b>
-                <small>{r.feitas} de {numero(r.meta)} da meta{r.percentual !== null && <> · <span className={r.percentual >= 70 ? 'verde' : 'baixo'}>{r.percentual}% certas</span></>} · {CADERNOS[t.id].total ? `${numero(CADERNOS[t.id].total)} no banco` : 'sem FGV no banco'}</small>
-                <Barra valor={(100 * r.feitas) / Math.max(1, r.meta)} rotulo={`Meta de ${t.nome}`} />
-                <small>{fasesConcluidas(e, t)} de {t.fases.length} fases do app</small></span>
-              <a className="botao-mini" href={linkDoCaderno(t.id)!} target="_blank" rel="noreferrer">Resolver</a>
-            </li>
-          )
-        })}</ul>
-        <p className="apagado">Abaixo de 70% de acertos, volte à lição antes de fazer mais questões.</p>
-      </section>
-
       {futuros.length > 0 && <section className="secao"><h2>Próximos dias</h2>{futuros.map((d) => <details key={d.dia} className="cartao dia-futuro"><summary><b>{dataCurta(d.dia)}</b><span>{[...d.blocos.map((b) => b.trilha.curto), ...d.extras.map((x) => EXTRAS[x].titulo)].join(', ')}</span></summary><Dia d={d} aberto={false} /></details>)}</section>}
       {passados.length > 0 && <section className="secao"><h2>Dias anteriores</h2>{passados.reverse().map((d) => <details key={d.dia} className="cartao dia-futuro"><summary><b>{dataCurta(d.dia)}</b><span>{d.blocos.map((b) => b.trilha.curto).join(', ')}</span></summary><Dia d={d} aberto /></details>)}</section>}
-      <p className="nota-fonte">O edital não diz quantas questões cada assunto específico terá. O peso de cada matéria aqui é uma estimativa, feita com seis provas de TI da FGV e com o tamanho dos cadernos.</p>
+      <p className="nota-fonte">O edital não diz quantas questões cada assunto específico terá. O peso de cada matéria aqui é uma estimativa, feita com seis provas de TI da FGV.</p>
     </div>
   )
 }

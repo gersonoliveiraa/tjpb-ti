@@ -26,7 +26,7 @@ export function distribuicao(tipo: TipoSimulado): Map<string, number> {
 export function abrirSimulado(e: EstadoPerfil, tipo: TipoSimulado, agora: number): EstadoPerfil {
   if (e.simuladoAberto) return e
   const quantas = distribuicao(tipo)
-  const itens = TRILHAS.flatMap((t) => embaralhar(t.questoes.map((q) => idQuestao(q.numero, t)), `${agora}-${t.id}`)
+  const itens = TRILHAS.flatMap((t) => embaralhar([...t.questoes, ...t.extras].map((q) => idQuestao(q.numero, t)), `${agora}-${t.id}`)
     .sort((a, b) => (e.respostas[a]?.em ?? 0) - (e.respostas[b]?.em ?? 0)).slice(0, quantas.get(t.id)))
   return { ...e, simuladoAberto: { tipo, inicio: agora, itens, respostas: {}, marcadas: [], atual: 0 } }
 }
@@ -47,7 +47,7 @@ export function encerrarSimulado(e: EstadoPerfil, agora: number): EstadoPerfil {
     const i = itemDe(id)
     if (i.tipo !== 'questao') continue
     const marcada = s.respostas[id] ?? ''
-    const certo = marcada === i.trilha.gabarito[i.questao.numero]
+    const certo = marcada === i.certa
     const p = porTrilha[i.trilha.id] ?? { certas: 0, total: 0 }
     porTrilha[i.trilha.id] = { certas: p.certas + (certo ? 1 : 0), total: p.total + 1 }
     if (certo) certas++

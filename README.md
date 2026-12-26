@@ -3,13 +3,15 @@
 Aplicativo de estudos gamificado para o concurso do Tribunal de Justiça da Paraíba, **Analista Judiciário, TI, Desenvolvimento de Sistemas** (FGV, prova em 24/01/2027).
 
 - **15 trilhas**: as 14 matérias do edital e a prova discursiva. Cada lição tem material de estudo e exercícios; cada módulo termina em missões de questões e um baú de revisão.
-- **Plano**: divide as fases e as questões FGV do Gran entre hoje e a prova, com registro de acertos por matéria.
+- **Plano**: divide as fases e as questões entre hoje e a prova. O treino do dia é resolvido no app e os acertos são anotados sozinhos.
+- **Questões por matéria**: treino avulso, com correção na hora.
+- **Minhas questões**: cole questões que você já tem. Ficam só no aparelho; não vão para o repositório nem para o gist.
 - **Simulado** de 60 ou 20 questões, com tempo e correção só no fim.
 - **Discursiva**: estudos de caso com espelho de correção.
 - **Edital item por item**, com o que já foi estudado.
 - **Revisão** espaçada do que você erra.
 
-As questões do app são **inéditas, no estilo da FGV**. Não são questões de prova. As da banca ficam no Gran, com a conta de quem estuda: o app só abre o caderno já filtrado e não copia nada de lá.
+As questões do app são **inéditas, no estilo da FGV**. Não são questões de prova nem cópia de cursos ou bancos de questões, e este repositório não deve receber material de terceiros.
 
 ## Rodar
 
@@ -49,9 +51,10 @@ Em **Perfil → Ajustes → Salvar no GitHub**, crie um token (o botão já abre
 | O quê | Onde |
 |---|---|
 | Conteúdo de cada matéria | `src/data/conteudo/<id>.ts`, no formato de [docs/GUIA_DE_CONTEUDO.md](docs/GUIA_DE_CONTEUDO.md) |
+| Questões do treino do dia | `src/data/treino/<id>.ts` |
 | Lista de trilhas e divisão do simulado | `src/data/trilhas.ts` |
 | Itens do edital | `src/data/edital.ts` |
-| Cadernos do Gran | `src/data/gran.ts` |
+| Links opcionais para o Gran | `src/data/gran.ts` |
 | Estudos de caso | `src/data/casos.ts` |
 | Corações, XP, percentual mínimo, revisão | `src/dominio/config.ts` |
 | Peso das matérias no plano | `src/dominio/plano.ts` |

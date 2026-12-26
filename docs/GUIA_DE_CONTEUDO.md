@@ -66,3 +66,13 @@ Lida em seis provas: TJ-RJ 2026, AL-GO 2025, TJ-RR 2024, TJ-MT 2024, TJ-AP e TJ-
 - **Engenharia e gestão**: DDD, requisitos, APF (CE, SE, EE), Scrum, Kanban (WIP), GoF (Strategy, Abstract Factory), COBIT, ITIL 4, ISO 27001 e 27002.
 - **Judiciário**: bases legais da LGPD, eMAG, MoReq-Jus, PDPJ-Br e Resolução 335, ENSEC-PJ, governança de dados.
 - **IA**: sobreajuste, tokenização e PLN, IA forte e fraca.
+
+## Questões de treino
+
+`src/data/treino/<id>.ts` guarda questões avulsas, usadas no treino do dia e nos simulados. Não aparecem nas missões.
+
+- Mesmo formato e mesmas regras das questões de missão, mais `nivel` em cada uma. `licoes[0]` é a lição principal: a questão só é oferecida cedo quando essa lição já foi concluída.
+- O material da lição tem de bastar para responder.
+- Não repita a situação nem a pergunta de uma questão de missão. Cobre outro ponto da lição ou o mesmo ponto por outro caminho.
+- Espalhe pelas lições, com mais questões nas de incidência alta. Cerca de 25% Fácil, 50% Médio e 25% Difícil.
+- Depois de publicado, só acrescente no fim da lista.

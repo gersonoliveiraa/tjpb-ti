@@ -1,6 +1,7 @@
 import { aplicarConquistas } from './conquistas'
 import type { Contribuicao, EstadoPerfil, Marcas, RegistroResposta, Sessao } from './estado'
 import { ITENS } from './itens'
+import { semMinhas } from './minhas'
 
 /** O que fica guardado na nuvem. `origens` são os perfis locais que já se juntaram a este progresso. */
 export interface Documento {
@@ -39,8 +40,9 @@ function propria(e: EstadoPerfil, eu: string): Contribuicao {
   return { xp: Math.max(0, e.xp - outros.xp), revisoes: Math.max(0, e.revisoesCertas - outros.revisoes) }
 }
 
-/** Prepara o perfil para a nuvem: sem foto, sem ajustes do aparelho e sem telas de resumo. */
-export function paraNuvem(e: EstadoPerfil, eu: string, origens: string[] = []): Documento {
+/** Prepara o perfil para a nuvem: sem foto, sem questões coladas, sem ajustes do aparelho e sem telas de resumo. */
+export function paraNuvem(inteiro: EstadoPerfil, eu: string, origens: string[] = []): Documento {
+  const e = semMinhas(inteiro)
   return {
     versao: 1,
     origens: [...new Set([...origens, e.id])].sort(),
@@ -88,7 +90,7 @@ export function mesclar(local: EstadoPerfil, doc: Documento, eu: string, agora: 
   const remoto = doc.perfil
   const [gl, gr] = [local.geracao ?? 0, remoto.geracao ?? 0]
   const pessoais = (e: EstadoPerfil): EstadoPerfil => ({
-    ...e, id: local.id, simuladoAberto: local.simuladoAberto,
+    ...e, id: local.id, simuladoAberto: local.simuladoAberto, minhas: local.minhas,
     avatar: local.avatar.startsWith('data:') ? local.avatar : e.avatar,
     config: { ...e.config, sons: local.config.sons, animacoes: local.config.animacoes },
   })

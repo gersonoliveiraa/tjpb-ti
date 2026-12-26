@@ -26,6 +26,8 @@ export interface QuestaoEscrita {
   certa: LetraAlternativa
   porque: string
 }
+/** Questão avulsa, só para o treino do dia. Fica em src/data/treino/<id>.ts. */
+export interface TreinoEscrito extends QuestaoEscrita { nivel: Nivel }
 export interface MissaoEscrita {
   tipo: 'questoes'
   titulo: string
@@ -43,6 +45,8 @@ export interface ConteudoDaTrilha {
   lacunas: ExercicioLacuna[]
   licoes: Licao[]
   questoes: Questao[]
+  /** Questões avulsas do treino, numeradas a partir de 501. */
+  extras: Questao[]
   gabarito: Record<string, LetraAlternativa>
   comentarios: Record<number, Comentario>
   dicas: Record<number, string[]>
@@ -51,9 +55,17 @@ export interface ConteudoDaTrilha {
 export const licao = (l: Omit<LicaoEscrita, 'tipo'>): LicaoEscrita => ({ tipo: 'licao', ...l })
 export const missao = (m: Omit<MissaoEscrita, 'tipo'>): MissaoEscrita => ({ tipo: 'questoes', ...m })
 
+/** Número da primeira questão de treino. Deixa espaço para as missões crescerem. */
+export const PRIMEIRA_EXTRA = 501
+
+const questao = (q: QuestaoEscrita, numero: number, assunto: string, nivel: Nivel): Questao => ({
+  numero, assunto, nivel, enunciado: [q.enunciado].flat(), codigo: q.codigo, comando: q.comando,
+  alternativas: q.alternativas.map((texto, k) => ({ letra: LETRAS[k], texto })),
+})
+
 /** Numera tudo pela ordem de escrita. Depois de publicado, só acrescente no fim de cada lista: os ids ficam no progresso salvo. */
-export function montar(t: TrilhaEscrita, base: number): ConteudoDaTrilha {
-  const c: ConteudoDaTrilha = { modulos: [], fases: [], lacunas: [], licoes: [], questoes: [], gabarito: {}, comentarios: {}, dicas: {} }
+export function montar(t: TrilhaEscrita, base: number, treino: TreinoEscrito[] = []): ConteudoDaTrilha {
+  const c: ConteudoDaTrilha = { modulos: [], fases: [], lacunas: [], licoes: [], questoes: [], extras: [], gabarito: {}, comentarios: {}, dicas: {} }
   t.modulos.forEach((m, i) => {
     const modulo = base + i + 1
     c.modulos.push({ id: modulo, titulo: m.titulo, tituloCurto: m.tituloCurto })
@@ -70,10 +82,7 @@ export function montar(t: TrilhaEscrita, base: number): ConteudoDaTrilha {
       } else {
         const numeros = f.questoes.map((q) => {
           const numero = c.questoes.length + 1
-          c.questoes.push({
-            numero, assunto: f.titulo, nivel: f.nivel, enunciado: [q.enunciado].flat(), codigo: q.codigo, comando: q.comando,
-            alternativas: q.alternativas.map((texto, k) => ({ letra: LETRAS[k], texto })),
-          })
+          c.questoes.push(questao(q, numero, f.titulo, f.nivel))
           c.gabarito[numero] = q.certa
           c.comentarios[numero] = { licoes: q.licoes, texto: q.porque }
           return numero
@@ -81,6 +90,12 @@ export function montar(t: TrilhaEscrita, base: number): ConteudoDaTrilha {
         c.fases.push({ tipo: 'questoes', id, modulo, titulo: f.titulo, rotulo: f.rotulo, nivel: f.nivel, questoes: numeros })
       }
     }
+  })
+  treino.forEach((q, i) => {
+    const numero = PRIMEIRA_EXTRA + i
+    c.extras.push(questao(q, numero, c.licoes[q.licoes[0] - 1]?.titulo ?? '', q.nivel))
+    c.gabarito[numero] = q.certa
+    c.comentarios[numero] = { licoes: q.licoes, texto: q.porque }
   })
   return c
 }

@@ -165,7 +165,7 @@ describe('sessão', () => {
     expect([Boolean(e.conquistas[`${b.id}-completa`]), Boolean(e.conquistas[`${a.id}-completa`])]).toEqual([true, false])
     for (const u of TRILHAS) if (u !== b) for (const f of u.fases) jogar(f.id)
     expect(percentualGeral(e)).toBe(100)
-    expect(Object.keys(e.respostas)).toHaveLength(ITENS.size)
+    expect(Object.keys(e.respostas)).toHaveLength(ITENS.size - TRILHAS.reduce((n, t) => n + t.extras.length, 0))
     for (const u of TRILHAS) expect(e.conquistas[`${u.id}-completa`], u.id).toBeTruthy()
   })
   it('a segunda trilha abre na primeira fase dela; com fases livres, tudo abre', () => {

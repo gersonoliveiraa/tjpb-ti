@@ -29,5 +29,7 @@ export const REGRAS = {
   tamanhoRevisao: 12,
   /** Dias sem praticar até uma fase concluída voltar para a lista de revisão. */
   diasParaReverFase: 14,
+  tamanhoTreino: 10,
+  opcoesTreino: [5, 10, 15, 20, 30],
   opcoesQuestoesPorDia: [20, 30, 40, 60, 80, 100],
 } as const

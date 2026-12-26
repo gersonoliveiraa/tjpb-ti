@@ -47,7 +47,7 @@ export function SimuladoAberto() {
       </header>
       <main className="atividade-corpo">
         <div className="atividade-titulo linha-simulado"><h1>QUESTÃO {s.atual + 1} DE {s.itens.length}</h1><button className={`botao-mini ${marcada ? 'marcada' : ''}`} aria-pressed={marcada} onClick={() => agir((x) => mudarSimulado(x, { marcadas: marcada ? s.marcadas.filter((m) => m !== id) : [...s.marcadas, id] }))}>{marcada ? 'Em dúvida' : 'Marcar dúvida'}</button></div>
-        <ExercicioQuestao key={id} trilha={item.trilha} questao={item.questao} marcacao={[(s.respostas[id] as (typeof LETRAS)[number]) ?? null]} correcao={null} aoMarcar={([l]) => agir((x) => mudarSimulado(x, { respostas: { ...s.respostas, [id]: l! } }))} />
+        <ExercicioQuestao key={id} item={item} marcacao={[(s.respostas[id] as (typeof LETRAS)[number]) ?? null]} correcao={null} aoMarcar={([l]) => agir((x) => mudarSimulado(x, { respostas: { ...s.respostas, [id]: l! } }))} />
       </main>
       <footer className="atividade-rodape"><div className="rodape-conteudo rodape-botoes">
         <button className="botao-texto" disabled={s.atual === 0} onClick={() => ir(s.atual - 1)}>Anterior</button>
@@ -75,7 +75,7 @@ export function SimuladoAberto() {
 function Resultado({ r }: { r: ResultadoSimulado }) {
   const [so, filtrar] = useState(true)
   const passou = r.certas >= minimo(r)
-  const erradas = Object.entries(r.respostas).filter(([id, l]) => { const i = ITENS.get(id); return i?.tipo === 'questao' && i.trilha.gabarito[i.questao.numero] !== l })
+  const erradas = Object.entries(r.respostas).filter(([id, l]) => { const i = ITENS.get(id); return i?.tipo === 'questao' && i.certa !== l })
   const lista = so ? erradas : Object.entries(r.respostas)
   return (
     <div className="pagina">
@@ -89,9 +89,9 @@ function Resultado({ r }: { r: ResultadoSimulado }) {
         {lista.map(([id, letra]) => {
           const i = ITENS.get(id)
           if (i?.tipo !== 'questao') return null
-          const certa = i.trilha.gabarito[i.questao.numero]
+          const certa = i.certa
           return <details key={id} className="cartao correcao"><summary>{Object.keys(r.respostas).indexOf(id) + 1}. {i.trilha.curto}: {letra === certa ? `certa (${certa})` : `${letra ? `marcou ${letra}` : 'em branco'}, era ${certa}`}</summary>
-            <ExercicioQuestao trilha={i.trilha} questao={i.questao} marcacao={[(letra as (typeof LETRAS)[number]) || null]} correcao={{ certo: letra === certa, detalhes: [letra === certa], xp: 0, bonus: 0, perdeuVida: false }} aoMarcar={() => {}} /></details>
+            <ExercicioQuestao item={i} marcacao={[(letra as (typeof LETRAS)[number]) || null]} correcao={{ certo: letra === certa, detalhes: [letra === certa], xp: 0, bonus: 0, perdeuVida: false }} aoMarcar={() => {}} /></details>
         })}
       </section>
     </div>

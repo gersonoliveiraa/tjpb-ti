@@ -14,6 +14,7 @@ import rl from './conteudo/rl'
 import sd from './conteudo/sd'
 import sg from './conteudo/sg'
 import ux from './conteudo/ux'
+import { TREINO } from './treino'
 import type { Fase, Licao, Modulo } from './tipos'
 
 export interface Trilha extends ConteudoDaTrilha {
@@ -49,7 +50,7 @@ export const TRILHAS: Trilha[] = ([
   [gr, 1300, 'Governança, Regulação e Leis', 'Legislação', PARTE, 3],
   [ux, 1400, 'Interface, UX e Acessibilidade', 'UI/UX', PARTE, 1],
   [dc, 1500, 'Prova Discursiva', 'Discursiva', '40 pontos', 0],
-] as const).map(([escrita, base, nome, curto, peso, noSimulado]) => ({ ...montar(escrita, base), id: escrita.id, base, nome, curto, peso, noSimulado }))
+] as const).map(([escrita, base, nome, curto, peso, noSimulado]) => ({ ...montar(escrita, base, TREINO[escrita.id]), id: escrita.id, base, nome, curto, peso, noSimulado }))
 
 export const FASES: Fase[] = TRILHAS.flatMap((t) => t.fases)
 const POR_FASE = new Map(FASES.map((f) => [f.id, f]))

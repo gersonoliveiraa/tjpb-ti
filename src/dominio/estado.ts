@@ -10,11 +10,14 @@ export interface Configuracoes {
   animacoes: boolean
   /** Libera todas as fases, sem exigir a anterior. */
   fasesLivres: boolean
-  /** Meta diária de questões do plano, somando app e Gran. */
+  /** Meta diária de questões do plano. */
   questoesPorDia: number
 }
 
-/** Questões resolvidas fora do app, por dia e matéria. A chave é "AAAA-MM-DD/pt". */
+/** Questão colada por quem estuda. Fica só neste aparelho e na cópia em arquivo. */
+export interface MinhaQuestao { trilha: string; enunciado: string[]; alternativas: string[]; certa: LetraAlternativa; porque: string; em: number }
+
+/** Questões do plano resolvidas, por dia e matéria. A chave é "AAAA-MM-DD/pt". */
 export interface RegistroPlano { feitas: number; certas: number; em: number }
 
 export interface ResultadoSimulado {
@@ -77,7 +80,8 @@ export interface ResumoSessao {
 
 export interface Sessao {
   chave: string
-  modo: 'fase' | 'treino' | 'revisao'
+  /** questoes: treino de uma matéria, que conta no plano. */
+  modo: 'fase' | 'treino' | 'revisao' | 'questoes'
   fase: number | null
   titulo: string
   semente: string
@@ -95,6 +99,8 @@ export interface Sessao {
   acertosParaVida: number
   vidasGanhas: number
   bau: number | null
+  /** Matéria do treino de questões. */
+  trilha?: string
   conquistasAntes: string[]
   resumo: ResumoSessao | null
 }
@@ -121,6 +127,8 @@ export interface EstadoPerfil {
   simulados: Record<string, ResultadoSimulado>
   simuladoAberto: SimuladoAberto | null
   discursivas: Record<string, RespostaDiscursiva>
+  /** Questões coladas, pelo id. */
+  minhas: Record<string, MinhaQuestao>
   sessoes: Record<string, Sessao>
   config: Configuracoes
   /** Quando cada parte mudou por último neste perfil. Na sincronização vence a mudança mais recente. */
@@ -139,7 +147,7 @@ export function novoPerfil(id: string, nome: string, avatar: string, agora: numb
     versao: 1, id, nome, avatar, criadoEm: agora, xp: 0,
     vidas: { quantidade: REGRAS.vidasMaximas, recargaDesde: null },
     diasDeEstudo: [], fases: {}, respostas: {}, revisao: {}, palavras: {}, revisoesCertas: 0, conquistas: {}, baus: {}, sessoes: {},
-    planoDesde: null, plano: {}, simulados: {}, simuladoAberto: null, discursivas: {},
+    planoDesde: null, plano: {}, simulados: {}, simuladoAberto: null, discursivas: {}, minhas: {},
     config: { vidasAtivas: true, percentualMinimo: REGRAS.percentualMinimoPadrao, sons: true, animacoes: true, fasesLivres: false, questoesPorDia: 40 },
   }
 }

@@ -65,7 +65,7 @@ export function Indicadores() {
             <div><dt>Fase concluída</dt><dd>+{REGRAS.xpFaseConcluida}</dd></div>
             <div><dt>Fase com 100%</dt><dd>+{REGRAS.xpFasePerfeita}</dd></div>
             <div><dt>Baú de revisão do módulo</dt><dd>+{REGRAS.xpBau}</dd></div>
-            <div><dt>Questão da FGV anotada no Plano</dt><dd>+{REGRAS.xpPorQuestaoDoPlano}</dd></div>
+            <div><dt>Questão feita fora do app e somada ao placar</dt><dd>+{REGRAS.xpPorQuestaoDoPlano}</dd></div>
             <div><dt>Simulado completo, com metade respondida</dt><dd>+{REGRAS.xpSimuladoCompleto}</dd></div>
             <div><dt>Discursiva escrita e avaliada</dt><dd>+{REGRAS.xpDiscursiva}</dd></div>
           </dl>

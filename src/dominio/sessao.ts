@@ -11,6 +11,9 @@ import { atualizarVidas, ganharVida, perderVida } from './vidas'
 
 export const chaveDaFase = (id: number) => `fase-${id}`
 export const CHAVE_REVISAO = 'revisao'
+export const chaveDasQuestoes = (trilha: string) => `questoes-${trilha}`
+/** Só as coladas: não mexe no treino do dia que ficou pela metade. */
+export const chaveDasMinhas = (trilha: string) => `questoes-${trilha}-minhas`
 
 const marcacaoVazia = (id: string): Marcacao => {
   const i = itemDe(id)
@@ -20,19 +23,19 @@ const marcacaoVazia = (id: string): Marcacao => {
 /** Respostas certas do item, na ordem das lacunas. Usada só na correção e depois dela. */
 export const respostasCertas = (id: string): string[] => {
   const i = itemDe(id)
-  return i.tipo === 'lacuna' ? respostasDe(i.exercicio) : [i.trilha.gabarito[i.questao.numero]]
+  return i.tipo === 'lacuna' ? respostasDe(i.exercicio) : [i.certa]
 }
 
 /** Só a primeira conclusão de uma fase põe corações em jogo; treinos e revisões, não. */
 export const usaVidas = (e: EstadoPerfil, s: Sessao) => e.config.vidasAtivas && s.modo === 'fase'
 export const semVidas = (e: EstadoPerfil, agora: number) => e.config.vidasAtivas && atualizarVidas(e.vidas, agora).quantidade === 0
 
-function novaSessao(e: EstadoPerfil, chave: string, modo: Sessao['modo'], fase: number | null, titulo: string, ids: string[], agora: number, bau: number | null = null): EstadoPerfil {
+export function novaSessao(e: EstadoPerfil, chave: string, modo: Sessao['modo'], fase: number | null, titulo: string, ids: string[], agora: number, bau: number | null = null, trilha?: string): EstadoPerfil {
   if (!ids.length) return e
   const s: Sessao = {
     chave, modo, fase, titulo, semente: String(agora), total: ids.length, fila: ids, primeira: {}, resolvidos: [], errados: [],
     marcacao: marcacaoVazia(ids[0]), correcao: null, combo: 0, xp: 0, acertosParaVida: 0, vidasGanhas: 0, bau,
-    conquistasAntes: Object.keys(e.conquistas), resumo: null,
+    conquistasAntes: Object.keys(e.conquistas), resumo: null, ...(trilha && { trilha }),
   }
   return { ...e, sessoes: { ...e.sessoes, [chave]: s } }
 }
@@ -113,12 +116,15 @@ export function verificar(e: EstadoPerfil, chave: string, agora: number): Estado
   const cartao = registrarNaRevisao(e.revisao[id], id, certo, agora)
   const r = e.respostas[id]
   const hoje = diaLocal(agora)
+  const noPlano = `${hoje}/${s.trilha}`
+  const feito = e.plano[noPlano]
   const novo: EstadoPerfil = {
     ...e, vidas, palavras,
     xp: e.xp + correcao.xp,
     diasDeEstudo: e.diasDeEstudo.includes(hoje) ? e.diasDeEstudo : [...e.diasDeEstudo, hoje],
     respostas: { ...e.respostas, [id]: { tentativas: (r?.tentativas ?? 0) + 1, acertos: (r?.acertos ?? 0) + (certo ? 1 : 0), ultimaCerta: certo, ultimaMarcacao: marcadas, em: agora } },
     revisao: cartao ? { ...e.revisao, [id]: cartao } : e.revisao,
+    plano: s.modo === 'questoes' && !repeticao ? { ...e.plano, [noPlano]: { feitas: (feito?.feitas ?? 0) + 1, certas: (feito?.certas ?? 0) + (certo ? 1 : 0), em: agora } } : e.plano,
     revisoesCertas: e.revisoesCertas + (certo && s.modo === 'revisao' ? 1 : 0),
     sessoes: {
       ...e.sessoes,

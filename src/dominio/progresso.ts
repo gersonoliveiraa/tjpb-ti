@@ -2,7 +2,7 @@ import { FASES, faseVizinha, trilhaDe, type Trilha } from '../data/trilhas'
 import { REGRAS } from './config'
 import { DIA } from './datas'
 import type { EstadoPerfil } from './estado'
-import { ITENS, itemDe } from './itens'
+import { ITENS, itemDe, itensDaFase } from './itens'
 import { porPrioridade, venceu, type CartaoRevisao } from './revisao'
 
 /** aberta: liberada fora da ordem, com a opção de fases livres ligada. */
@@ -49,7 +49,7 @@ export function dificuldades(e: EstadoPerfil): Dificuldade[] {
   const mapa = new Map<string, { trilha: Trilha; licao: number; tentativas: number; erros: number }>()
   for (const [id, r] of Object.entries(e.respostas)) {
     const item = ITENS.get(id)
-    if (!item) continue
+    if (!item?.licoes.length) continue
     const chave = `${item.trilha.id}/${item.licoes[0]}`
     const a = mapa.get(chave) ?? { trilha: item.trilha, licao: item.licoes[0], tentativas: 0, erros: 0 }
     a.tentativas += r.tentativas
@@ -70,8 +70,9 @@ export interface FaseParaRever { fase: number; pendentes: number; diasSemPratica
 export function fasesParaRever(e: EstadoPerfil, agora: number): FaseParaRever[] {
   const pendentes = new Map<number, number>()
   for (const c of cartoesVencidos(e, agora)) {
-    const f = itemDe(c.id).fase
-    pendentes.set(f, (pendentes.get(f) ?? 0) + 1)
+    const i = itemDe(c.id)
+    if (i.tipo === 'questao' && i.avulsa) continue
+    pendentes.set(i.fase, (pendentes.get(i.fase) ?? 0) + 1)
   }
   return FASES.flatMap((f): FaseParaRever[] => {
     const p = e.fases[f.id]
@@ -90,7 +91,7 @@ export function montarRevisao(e: EstadoPerfil, agora: number, reserva = FASES[0]
     ...cartoesVencidos(e, agora).map((c) => c.id),
     ...cartoes(e).map((c) => c.id),
     ...Object.entries(e.respostas).sort((a, b) => a[1].em - b[1].em).map(([id]) => id),
-    ...[...ITENS.values()].filter((i) => i.fase === reserva).map((i) => i.id),
+    ...itensDaFase(reserva).map((i) => i.id),
   ].filter((id) => ITENS.has(id))
   return [...new Set(ordem)].slice(0, REGRAS.tamanhoRevisao)
 }

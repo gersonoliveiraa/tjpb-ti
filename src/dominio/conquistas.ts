@@ -62,9 +62,9 @@ export const CONQUISTAS: Conquista[] = [
     [50, 'Constelação', 'Conclua 50 fases com 100%'],
   ]),
   ...nivel('plano', 'calendario', doPlano, [
-    [50, 'Plano em marcha', 'Registre 50 questões FGV no plano'],
-    [300, 'Ritmo de prova', 'Registre 300 questões FGV no plano'],
-    [1000, 'Mil questões', 'Registre 1.000 questões FGV no plano'],
+    [50, 'Plano em marcha', 'Resolva 50 questões no plano'],
+    [300, 'Ritmo de prova', 'Resolva 300 questões no plano'],
+    [1000, 'Mil questões', 'Resolva 1.000 questões no plano'],
   ]),
   ...nivel('simulado', 'relogio', (e) => completos(e).length, [
     [1, 'Ensaio geral', 'Termine um simulado de 60 questões'],

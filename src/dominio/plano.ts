@@ -22,7 +22,7 @@ export interface BlocoDoDia { trilha: Trilha; questoes: number; fases: Fase[] }
 export interface DiaDoPlano { dia: string; blocos: BlocoDoDia[]; extras: Extra[] }
 
 /**
- * Distribui as fases do app e as questões do Gran entre hoje e a prova.
+ * Distribui as fases e as questões de treino entre hoje e a prova.
  * Os três últimos dias não têm conteúdo novo. As fases concluídas não mudam o plano:
  * ele depende só da data de início, para o dia de ontem continuar o mesmo amanhã.
  */
@@ -77,7 +77,7 @@ export function iniciarPlano(e: EstadoPerfil, agora: number): EstadoPerfil {
 /** Redistribui o que falta a partir de hoje. */
 export const refazerPlano = (e: EstadoPerfil, agora: number): EstadoPerfil => ({ ...e, planoDesde: diaLocal(agora) })
 
-/** Anota questões resolvidas no Gran. O XP acompanha a diferença, para corrigir um número sem ganhar em dobro. */
+/** Corrige à mão o total do dia, para somar questões feitas fora do app. O XP acompanha a diferença, para corrigir um número sem ganhar em dobro. */
 export function registrarQuestoes(e: EstadoPerfil, dia: string, trilha: string, feitas: number, certas: number, agora: number): EstadoPerfil {
   const f = Math.max(0, Math.min(500, Math.floor(feitas) || 0))
   const c = Math.max(0, Math.min(f, Math.floor(certas) || 0))
